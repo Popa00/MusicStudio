@@ -47,13 +47,17 @@ export const SUMMARY_TITLE = "PROGETTO ATTUALE DELL'UTENTE (descritto dall'app: 
  * Il brano descritto a parole per il modello. Tutto ciò che si può calcolare (nomi delle note, accordi,
  * note in comune, note fuori scala) lo calcola l'app: un modello piccolo su questi conti sbaglia spesso.
  */
+function swingText({ swing }: Project): string {
+  return swing.amount > 0 ? `Swing: ${Math.round(swing.amount * 100)}% su ${swing.grid === 8 ? '1/8' : '1/16'}.` : 'Swing: no (ritmo dritto).'
+}
+
 export function projectSummary(project: Project, focus: Focus): string {
   const { beatsPerBar, beatUnit } = project.timeSignature
   const bars = songLengthBars(project)
   const seconds = Math.round(bars * barSeconds(project.bpm, project.timeSignature))
   const lines = [
     SUMMARY_TITLE,
-    `Nome: «${safeName(project.name)}». Velocità: ${project.bpm} BPM. Tempo: ${beatsPerBar}/${beatUnit}. Lunghezza: ${bars} battute (circa ${seconds} secondi).`,
+    `Nome: «${safeName(project.name)}». Velocità: ${project.bpm} BPM. Tempo: ${beatsPerBar}/${beatUnit}. ${swingText(project)} Lunghezza: ${bars} battute (circa ${seconds} secondi).`,
     ...scaleLines(project),
     LEGEND,
     '',

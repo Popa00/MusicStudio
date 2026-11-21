@@ -5,7 +5,7 @@ import type { Pattern, Project, Track } from '../project/types'
 import { normalizeProject } from './normalize'
 import { parseProject } from './projectFile'
 
-const mixer = { volumeDb: 0, pan: 0, mute: false, solo: false }
+const mixer = { volumeDb: 0, pan: 0, mute: false, solo: false, swing: 1 }
 const drumTrack = (id: string, name = id): Track => ({ id, name, kind: 'drums', mixer, effects: [] })
 const drumPattern = (id: string, trackId: string, name = id): Pattern => ({
   id, trackId, name, lengthBars: 1, kind: 'drums',

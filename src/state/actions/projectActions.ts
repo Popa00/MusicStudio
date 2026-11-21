@@ -2,8 +2,9 @@ import { exportWav } from '../../audio/export/exportWav'
 import { downloadBlob, readTextFile } from '../../io/files'
 import { parseProject, projectFileName, serializeProject } from '../../io/projectFile'
 import { LIMITS } from '../../project/limits'
-import { setBpm, setMasterVolume, setScale } from '../../project/ops/song'
+import { setBpm, setMasterVolume, setScale, setSwing } from '../../project/ops/song'
 import type { ProjectTemplate } from '../../project/templates'
+import type { Swing } from '../../music/swing'
 import type { ScaleType } from '../../music/scales'
 import { usePlaybackStore } from '../playbackStore'
 import { useProjectStore } from '../projectStore'
@@ -48,6 +49,14 @@ export async function exportProjectWav(): Promise<void> {
 
 export function changeBpm(bpm: number): void {
   store().commit(setBpm(store().project, bpm), 'bpm')
+}
+
+/**
+ * Cambia lo swing. Le modifiche della sola quantità (trascinando il cursore) si uniscono in un solo
+ * "annulla"; il cambio di 1/8 o 1/16 e lo swing tipico di un genere sono passi a sé.
+ */
+export function changeSwing(swing: Partial<Swing>): void {
+  store().commit(setSwing(store().project, swing), swing.grid === undefined ? 'swing' : undefined)
 }
 
 export function changeScale(root: number, type: ScaleType): void {

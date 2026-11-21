@@ -21,6 +21,9 @@ export const mixerSchema = z.object({
   pan: z.number().min(-1).max(1),
   mute: z.boolean(),
   solo: z.boolean(),
+  // Quanto la traccia segue lo swing del brano (1 = del tutto, 0 = resta dritta). Nei file salvati
+  // prima che esistesse manca: vale 1, cioè il brano suona come allora.
+  swing: z.number().min(0).max(1).default(1),
 })
 
 const trackBase = {

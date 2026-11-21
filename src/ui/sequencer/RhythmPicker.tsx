@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { findGenre, GENRE_RHYTHMS } from '../../project/rhythms/genres'
 import type { RhythmVariant } from '../../project/rhythms/build'
-import { applyGenreRhythm, applyGenreTempo } from '../../state/actions/rhythmActions'
+import { applyGenreRhythm, applyGenreSwing, applyGenreTempo } from '../../state/actions/rhythmActions'
 import { useProjectStore } from '../../state/projectStore'
 import { noFocus } from '../keepFocusOnMouseDown'
 
@@ -15,6 +15,7 @@ export function RhythmPicker({ patternId }: { patternId: string }) {
   const [genreId, setGenreId] = useState('')
   const [variant, setVariant] = useState<VariantName | null>(null)
   const bpm = useProjectStore((s) => s.project.bpm)
+  const swing = useProjectStore((s) => s.project.swing)
   const genre = findGenre(genreId)
 
   function apply(id: string, name: VariantName) {
@@ -58,6 +59,16 @@ export function RhythmPicker({ patternId }: { patternId: string }) {
               </button>
             )}
           </span>
+          {genre.swing && (
+            <span className="rhythm-picker__tempo" title='Lo swing fa "ondeggiare" il ritmo: lo trovi accanto alla velocità'>
+              Swing tipico: {Math.round(genre.swing.amount * 100)}% su {genre.swing.grid === 8 ? '1/8' : '1/16'}
+              {(swing.amount !== genre.swing.amount || swing.grid !== genre.swing.grid) && (
+                <button className="button-small button-secondary" onClick={() => applyGenreSwing(genre.id)} {...noFocus}>
+                  Usalo
+                </button>
+              )}
+            </span>
+          )}
         </>
       )}
       <p className="hint rhythm-picker__description">

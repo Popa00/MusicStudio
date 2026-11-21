@@ -36,7 +36,7 @@ Nel ritmo pronto la cassa non cade proprio sul 3 ma a metà del 3: è una versio
 
 ### Errori comuni e Nell'app
 Un errore comune nell'hip-hop è riempire ogni spazio: se c'è un rap, il beat deve lasciare posto alla voce. Un altro è un rullante troppo morbido: nel boom bap deve essere secco e in primo piano.
-Nell'app parti da "Hip-hop" in "Ritmo pronto" e abbassa i colpi del charleston in levare nella striscia "Intensità" per un suono meno rigido. L'app non ha lo swing: il ritmo resta dritto. Usa pochi accordi ripetuti e un basso con note corte che segue il ritmo della cassa.
+Nell'app parti da "Hip-hop" in "Ritmo pronto" e abbassa i colpi del charleston in levare nella striscia "Intensità" per un suono meno rigido. Accanto a "Velocità tipica" c'è "Swing tipico": premi "Usalo" per far dondolare il ritmo (30% su 1/8), oppure regola il cursore "Swing" accanto alla velocità. Usa pochi accordi ripetuti e un basso con note corte che segue il ritmo della cassa.
 
 ## genere-trap | Trap
 parole: trap, 808, cassa 808, hi-hat veloci, rulli, raffiche di charleston, half-time, trap music, voglio fare un beat trap, i bassi trap, il beat trap non suona pesante
@@ -75,7 +75,7 @@ Il charleston è tutto leggero. La versione Ricca aggiunge colpi ancora più leg
 
 ### Errori comuni e Nell'app
 Un errore comune nel lo-fi è usare troppi suoni: questo stile vive di pochi elementi ripetuti. Un altro è lasciare il suono troppo brillante, o mettere troppo riverbero, che impasta tutto.
-Nell'app puoi partire dal modello "Lo-fi tranquillo" o dal ritmo pronto "Lo-fi". Metti l'effetto Filtro per scurire il suono, un po' di Distorsione leggera e poco Riverbero. L'app non ha swing: tieni la batteria morbida e piano con la striscia "Intensità".
+Nell'app puoi partire dal modello "Lo-fi tranquillo" o dal ritmo pronto "Lo-fi". Metti l'effetto Filtro per scurire il suono, un po' di Distorsione leggera e poco Riverbero. Tieni la batteria morbida e piano con la striscia "Intensità" e aggiungi swing: nel ritmo pronto "Lo-fi" premi "Usalo" accanto a "Swing tipico" (45% su 1/8).
 
 ## genere-house | House
 parole: house, deep house, acid house, dance, club, cassa dritta, ballare, house music, voglio fare un pezzo da discoteca, ritmo da club, musica da ballare

@@ -4,6 +4,7 @@ import { useProjectStore } from '../../state/projectStore'
 import { useUiStore } from '../../state/uiStore'
 import { noFocus } from '../keepFocusOnMouseDown'
 import { BpmControl } from './BpmControl'
+import { SwingControl } from './SwingControl'
 import './transport.css'
 
 export function TransportBar() {
@@ -38,6 +39,7 @@ export function TransportBar() {
         🔁 Ripeti parte
       </button>
       <BpmControl />
+      <SwingControl />
       <button className="toggle" aria-pressed={metronome} onClick={() => setUi({ metronome: !metronome })} title="Metronomo: un 'tic' su ogni battito per andare a tempo" {...noFocus}>
         Metronomo
       </button>

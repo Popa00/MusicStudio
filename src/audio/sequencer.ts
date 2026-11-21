@@ -1,7 +1,8 @@
 import * as Tone from 'tone'
 import { sustainedNotesAt } from '../music/chase'
-import { eventsAtStep, type PlayTarget } from '../music/schedule'
-import { absoluteStepAtTicks, stepSeconds } from '../music/timing'
+import { eventsAtStep, type PlayTarget, type TriggerEvent } from '../music/schedule'
+import { swingDelaySteps } from '../music/swing'
+import { absoluteStepAtTicks, stepSeconds, stepsPerBar } from '../music/timing'
 import type { Project } from '../project/types'
 import type { AudioGraph } from './graph/graph'
 import type { Metronome } from './metronome'
@@ -34,14 +35,23 @@ export function scheduleSequencer(graph: AudioGraph, source: SequencerSource, me
     const project = source.project()
     const step = absoluteStepAtTicks(transport.getTicksAtTime(time), transport.PPQ)
     const seconds = stepSeconds(project.bpm)
-    const events = eventsAtStep(project, source.target(), step)
+    // Lo swing ritarda le note "in mezzo" (contate dall'inizio della battuta, così anche in 5/8 o 7/8
+    // il primo battito resta al suo posto); metronomo e grafica restano sul tempo regolare.
+    const swingDelay = swingDelaySteps(step % stepsPerBar(project.timeSignature), project.swing) * seconds
+    // Ogni traccia segue lo swing quanto indicato nel suo mixer (0 = resta dritta).
+    const follow = (trackId: string) => project.tracks.find((t) => t.id === trackId)?.mixer.swing ?? 1
+    const timed: { event: TriggerEvent; at: number }[] = eventsAtStep(project, source.target(), step).map((event) => ({
+      event,
+      at: time + swingDelay * follow(event.trackId),
+    }))
     if (resumed) {
       resumed = false
-      safely(() => events.push(...sustainedNotesAt(project, source.target(), step)), 'note in corso')
+      // Le note già iniziate prima ripartono subito, senza swing.
+      safely(() => timed.push(...sustainedNotesAt(project, source.target(), step).map((event) => ({ event, at: time }))), 'note in corso')
     }
     // Un errore di un singolo strumento non deve mai fermare il resto della riproduzione.
-    for (const event of events) {
-      safely(() => graph.track(event.trackId)?.instrument.play(event, time, seconds))
+    for (const { event, at } of timed) {
+      safely(() => graph.track(event.trackId)?.instrument.play(event, at, seconds))
     }
     if (metronome && source.metronome()) safely(() => metronome.tick(step, project.timeSignature, time))
     safely(() => source.onStep?.(step, time))

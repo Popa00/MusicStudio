@@ -29,8 +29,8 @@ export function setTrackName(trackId: string, name: string): void {
 }
 
 export function setMixer(trackId: string, changes: Partial<MixerSettings>): void {
-  // Solo i cursori (volume, pan) uniscono le modifiche rapide; muto e solo sono un passo ciascuno.
-  const continuous = 'volumeDb' in changes || 'pan' in changes
+  // Solo i cursori (volume, pan, swing) uniscono le modifiche rapide; muto e solo sono un passo ciascuno.
+  const continuous = 'volumeDb' in changes || 'pan' in changes || 'swing' in changes
   const key = continuous ? `mixer:${trackId}:${Object.keys(changes).join(',')}` : undefined
   store().commit(updateMixer(store().project, trackId, changes), key)
 }

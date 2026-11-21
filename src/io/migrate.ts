@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { NO_SWING } from '../music/swing'
 import { DEFAULT_DRUM_VELOCITY } from '../music/velocity'
 import { LIMITS, MAX_PATTERN_STEPS } from '../project/limits'
 import { drumPatternSchema, notePatternSchema } from '../project/schema/pattern'
@@ -43,21 +44,30 @@ function versionOf(data: unknown): unknown {
   return typeof data === 'object' && data !== null ? (data as { formatVersion?: unknown }).formatVersion : undefined
 }
 
-/** 2 → 3: stesso contenuto (le nuove percussioni sono righe facoltative), cambia solo il numero. */
-function toV3(data: object): object {
+/**
+ * 2 → 3 → 4: le nuove percussioni sono righe facoltative e lo swing parte da zero (il brano suona
+ * come prima): cambia solo il numero.
+ */
+function toCurrent(data: object): object {
   return { ...data, formatVersion: PROJECT_FORMAT_VERSION }
+}
+
+/** Prima della versione 4 lo swing non c'era: i file vecchi suonano regolari, come sempre. */
+function withoutSwingYet(data: object): object {
+  return { ...data, swing: NO_SWING }
 }
 
 /**
  * Valida un progetto di qualsiasi versione supportata e lo porta alla versione attuale.
- * Un file vecchio viene prima validato per intero con lo schema della sua versione, poi convertito
- * e validato di nuovo: i colpi accesi prendono la forza che avevano sempre avuto, il suono non cambia.
+ * Un file di versione 1 viene prima validato con lo schema della sua versione, poi convertito e
+ * validato di nuovo: i colpi accesi prendono la forza che avevano sempre avuto. I file 2 e 3 ricevono
+ * swing zero e il numero nuovo, poi passano dallo schema attuale. In ogni caso il suono non cambia.
  */
 export function parseAnyVersion(data: unknown): ParseOutcome {
   const version = versionOf(data)
-  if (version === 2) return projectSchema.safeParse(toV3(data as object))
+  if (version === 2 || version === 3) return projectSchema.safeParse(toCurrent(withoutSwingYet(data as object)))
   if (version !== 1) return projectSchema.safeParse(data)
-  const v1 = v1ProjectSchema.safeParse(data)
+  const v1 = v1ProjectSchema.safeParse(withoutSwingYet(data as object))
   if (!v1.success) return { success: false, error: v1.error }
-  return projectSchema.safeParse(toV3(toV2(v1.data) as object))
+  return projectSchema.safeParse(toCurrent(toV2(v1.data) as object))
 }

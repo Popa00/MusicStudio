@@ -39,6 +39,7 @@ export function updateMixer(project: Project, trackId: string, changes: Partial<
     const mixer = { ...t.mixer, ...changes }
     mixer.volumeDb = clampNumber(mixer.volumeDb, -60, 6)
     mixer.pan = clampNumber(mixer.pan, -1, 1)
+    mixer.swing = Math.round(clampNumber(mixer.swing, 0, 1) * 100) / 100
     return { ...t, mixer }
   })
 }

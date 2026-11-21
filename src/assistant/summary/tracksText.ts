@@ -23,12 +23,13 @@ function instrumentLabel(track: Track): string {
 }
 
 function mixerLabel(track: Track): string {
-  const { volumeDb, pan, mute, solo } = track.mixer
+  const { volumeDb, pan, mute, solo, swing } = track.mixer
   const parts: string[] = []
   if (mute) parts.push('SILENZIATA (muto)')
   if (solo) parts.push('in assolo')
   if (volumeDb !== 0) parts.push(`volume ${volumeDb > 0 ? '+' : ''}${Math.round(volumeDb)} dB`)
   if (Math.abs(pan) >= 0.05) parts.push(`spostata a ${pan < 0 ? 'sinistra' : 'destra'}`)
+  if (swing < 1) parts.push(swing === 0 ? 'senza swing (resta dritta)' : `segue lo swing al ${Math.round(swing * 100)}%`)
   const effects = track.effects.filter((e) => e.enabled).map((e) => EFFECT_INFO[e.type].name)
   parts.push(effects.length > 0 ? `effetti: ${effects.join(', ')}` : 'nessun effetto')
   return parts.join(', ')

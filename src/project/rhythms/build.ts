@@ -1,3 +1,4 @@
+import type { Swing } from '../../music/swing'
 import type { DrumVoiceId } from '../../music/drumPattern'
 import type { DrumHitSpec } from '../templates/build'
 
@@ -16,6 +17,8 @@ export interface GenreRhythm {
   description: string
   /** Velocità tipica del genere, in BPM. */
   bpm: number
+  /** Swing tipico del genere, se ne ha (i generi "dritti" come techno e rock non ne hanno). */
+  swing?: Swing
   variants: [RhythmVariant, RhythmVariant]
 }
 

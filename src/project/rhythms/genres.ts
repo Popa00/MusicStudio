@@ -16,7 +16,7 @@ export const GENRE_RHYTHMS: GenreRhythm[] = [
     ],
   },
   {
-    id: 'hiphop', name: 'Hip-hop', bpm: 90, description: 'Boom bap: cassa che "rimbalza" e rullante secco su 2 e 4',
+    id: 'hiphop', name: 'Hip-hop', bpm: 90, swing: { amount: 0.3, grid: 8 }, description: 'Boom bap: cassa che "rimbalza" e rullante secco su 2 e 4',
     variants: [
       { name: 'Base', hits: { kick: [0, [7, V.normal], 10], snare: [4, 12], hihatClosed: eighths(V.normal, V.soft) } },
       { name: 'Ricco', hits: {
@@ -26,7 +26,7 @@ export const GENRE_RHYTHMS: GenreRhythm[] = [
     ],
   },
   {
-    id: 'lofi', name: 'Lo-fi', bpm: 80, description: 'Lento e morbido, colpi leggeri: per studiare o rilassarsi',
+    id: 'lofi', name: 'Lo-fi', bpm: 80, swing: { amount: 0.45, grid: 8 }, description: 'Lento e morbido, colpi leggeri: per studiare o rilassarsi',
     variants: [
       { name: 'Base', hits: { kick: [0, [9, V.normal]], snare: [[4, V.normal], [12, V.normal]], hihatClosed: eighths(V.soft, V.ghost) } },
       { name: 'Ricco', hits: {
@@ -36,7 +36,7 @@ export const GENRE_RHYTHMS: GenreRhythm[] = [
     ],
   },
   {
-    id: 'house', name: 'House', bpm: 124, description: 'Cassa su ogni battito ("four on the floor") e charleston aperto in levare',
+    id: 'house', name: 'House', bpm: 124, swing: { amount: 0.2, grid: 16 }, description: 'Cassa su ogni battito ("four on the floor") e charleston aperto in levare',
     variants: [
       { name: 'Base', hits: { kick: [0, 4, 8, 12], clap: [4, 12], hihatOpen: [[2, V.mid], [6, V.mid], [10, V.mid], [14, V.mid]] } },
       { name: 'Ricco', hits: {

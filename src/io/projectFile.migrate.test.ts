@@ -20,7 +20,7 @@ describe('parseProject: migrazione da versione 1', () => {
     const result = parseProject(v1Text(electronicBeat()))
     expect(result.ok).toBe(true)
     if (!result.ok) return
-    expect(result.project.formatVersion).toBe(3)
+    expect(result.project.formatVersion).toBe(4)
     for (const p of result.project.patterns) {
       if (p.kind !== 'drums') continue
       for (const v of DRUM_VOICES) expect(p.steps[v].every((x) => x === 0 || x === 0.9)).toBe(true)

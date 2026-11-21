@@ -37,6 +37,22 @@
   font-variant-numeric: tabular-nums;
 }
 
+.transport__swing,
+.transport__swing label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.transport__swing input[type='range'] {
+  width: 90px;
+}
+
+.transport__swing-value {
+  min-width: 40px;
+  font-variant-numeric: tabular-nums;
+}
+
 .transport__meter {
   color: var(--text-muted);
 }

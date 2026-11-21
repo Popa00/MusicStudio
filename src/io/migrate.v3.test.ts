@@ -27,7 +27,7 @@ describe('parseAnyVersion: v2 con sole 5 righe', () => {
   it('apre il file e lo porta alla versione 3', () => {
     const result = parseAnyVersion(toV2With5Rows(electronicBeat()))
     expect(result.success).toBe(true)
-    if (result.success) expect(result.data.formatVersion).toBe(3)
+    if (result.success) expect(result.data.formatVersion).toBe(4)
   })
   it('riempie le righe extra con zeri lunghi quanto la cassa', () => {
     const result = parseAnyVersion(toV2With5Rows(electronicBeat()))
@@ -76,8 +76,8 @@ describe('parseAnyVersion: v3', () => {
     if (drums?.steps) drums.steps.conga = [2]
     expect(parseAnyVersion(data).success).toBe(false)
   })
-  it('un file di versione 4 è rifiutato con il messaggio "versione più recente"', () => {
-    const result = parseProject(JSON.stringify({ ...electronicBeat(), formatVersion: 4 }))
+  it('un file di versione 5 è rifiutato con il messaggio "versione più recente"', () => {
+    const result = parseProject(JSON.stringify({ ...electronicBeat(), formatVersion: 5 }))
     expect(result.ok).toBe(false)
     if (!result.ok) expect(result.error).toContain('versione più recente')
   })

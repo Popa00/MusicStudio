@@ -79,13 +79,22 @@ describe('updateMixer', () => {
   it('applica volume, panoramica e mute', () => {
     const a = setup()
     const p = updateMixer(a.project, must(a.trackId), { volumeDb: -12, pan: 0.5, mute: true })
-    expect(track(p, must(a.trackId)).mixer).toEqual({ volumeDb: -12, pan: 0.5, mute: true, solo: false })
+    expect(track(p, must(a.trackId)).mixer).toEqual({ volumeDb: -12, pan: 0.5, mute: true, solo: false, swing: 1 })
   })
   it('limita volume (-60..6) e panoramica (-1..1); NaN va al minimo', () => {
     const a = setup()
     const id = must(a.trackId)
     expect(track(updateMixer(a.project, id, { volumeDb: 40, pan: -9 }), id).mixer).toMatchObject({ volumeDb: 6, pan: -1 })
     expect(track(updateMixer(a.project, id, { volumeDb: NaN }), id).mixer.volumeDb).toBe(-60)
+  })
+  it('lo swing della traccia parte da 1, si limita a 0..1 e si arrotonda a 2 decimali', () => {
+    const a = setup()
+    const id = must(a.trackId)
+    expect(track(a.project, id).mixer.swing).toBe(1)
+    expect(track(updateMixer(a.project, id, { swing: 3 }), id).mixer.swing).toBe(1)
+    expect(track(updateMixer(a.project, id, { swing: -1 }), id).mixer.swing).toBe(0)
+    expect(track(updateMixer(a.project, id, { swing: 0.333 }), id).mixer.swing).toBe(0.33)
+    expect(track(updateMixer(a.project, id, { swing: NaN }), id).mixer.swing).toBe(0)
   })
   it('non modifica il mixer condiviso di default', () => {
     const a = setup()

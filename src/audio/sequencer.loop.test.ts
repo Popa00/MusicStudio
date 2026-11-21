@@ -20,7 +20,7 @@ import type { Project } from '../project/types'
 import type { AudioGraph } from './graph/graph'
 import { scheduleSequencer } from './sequencer'
 
-const project = { bpm: 120, timeSignature: { beatsPerBar: 4, beatUnit: 4 } } as unknown as Project
+const project = { bpm: 120, swing: { amount: 0, grid: 8 }, tracks: [], timeSignature: { beatsPerBar: 4, beatUnit: 4 } } as unknown as Project
 const chased = { kind: 'note', trackId: 'chase', pitch: 60, durationSteps: 5, velocity: 1 } as const
 
 function setup() {

@@ -9,8 +9,9 @@ import { trackSchema } from './track'
  * 2: le caselle della batteria hanno un'intensità (prima erano solo accese/spente).
  * 3: nuove percussioni (righe facoltative) e tracce "percussione singola": un'app più vecchia
  *    le perderebbe senza avvisare.
+ * 4: swing del brano (un'app più vecchia lo perderebbe senza avvisare).
  */
-export const PROJECT_FORMAT_VERSION = 3
+export const PROJECT_FORMAT_VERSION = 4
 
 const id = z.string().min(1).max(64)
 
@@ -36,6 +37,11 @@ export const projectSchema = z.object({
   scale: z.object({
     root: z.number().int().min(0).max(11),
     type: z.enum(SCALE_TYPES),
+  }),
+  // Swing: quanto ritardare i colpi "in mezzo" (vedi src/music/swing.ts).
+  swing: z.object({
+    amount: z.number().min(0).max(1),
+    grid: z.union([z.literal(8), z.literal(16)]),
   }),
   master: z.object({ volumeDb: z.number().min(-60).max(6) }),
   tracks: z.array(trackSchema).max(LIMITS.tracks),

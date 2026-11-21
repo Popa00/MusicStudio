@@ -20,7 +20,7 @@ import { scheduleSequencer } from './sequencer'
 import type { AudioGraph } from './graph/graph'
 import type { Project } from '../project/types'
 
-const project = { bpm: 120, timeSignature: { beats: 4, unit: 4 } } as unknown as Project
+const project = { bpm: 120, swing: { amount: 0, grid: 8 }, tracks: [], timeSignature: { beats: 4, unit: 4 } } as unknown as Project
 
 function setup(plays: Record<string, () => void>) {
   vi.mocked(eventsAtStep).mockReturnValue(Object.keys(plays).map((trackId) => ({ trackId })) as never)

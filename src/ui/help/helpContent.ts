@@ -13,6 +13,7 @@ export const GETTING_STARTED = [
 
 export const GLOSSARY: [string, string][] = [
   ['BPM', 'Battiti al minuto: la velocità del brano. 70-90 è lento, 120-130 è da ballare.'],
+  ['Swing', 'Fa "dondolare" il ritmo: i colpi in mezzo arrivano un po’ più tardi (lungo-corto invece di uguale-uguale). 0% è dritto; 1/8 per il charleston "una casella sì e una no", 1/16 per quello più fitto. Tipico di hip-hop, lo-fi e jazz. Nel Mixer ogni traccia può seguirlo di più o di meno.'],
   ['Battuta', 'Un gruppo di battiti (qui 4). I numeri sopra la linea del tempo sono le battute.'],
   ['Pattern', 'Un pezzo di musica riutilizzabile (un ritmo, un giro di accordi). Lo puoi mettere più volte nel brano.'],
   ['Traccia', 'Una "corsia" con un solo strumento: batteria, basso, accordi, melodia…'],

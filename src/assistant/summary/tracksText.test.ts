@@ -86,7 +86,7 @@ describe('describeTracks: segnalazioni e contenuto', () => {
     const { b, synth } = base()
     b.project = {
       ...b.project,
-      tracks: b.project.tracks.map((t) => ({ ...t, mixer: { volumeDb: 3.2, pan: -0.5, mute: true, solo: false } })),
+      tracks: b.project.tracks.map((t) => ({ ...t, mixer: { volumeDb: 3.2, pan: -0.5, mute: true, solo: false, swing: 1 } })),
     }
     b.place(b.notePattern(synth, 'G', []), 0)
     const out = text(b.project)

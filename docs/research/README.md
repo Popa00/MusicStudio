@@ -21,6 +21,7 @@ non è stata confermata (verificare con `npm view tone version`).
 | [09-drum-sounds.md](09-drum-sounds.md) | batteria sintetizzata vs campioni: qualità per strumento, librerie gratuite e licenze, raccomandazione MVP |
 | [10-prossime-funzionalita.md](10-prossime-funzionalita.md) | prossime funzionalità per chi non sa musica (scala bloccata, accordi e progressioni, pattern per genere, arpeggiatore, dado, sezioni), suoni più ricchi (chorus, LFO, sidechain), UX; top 8 ordinata |
 | [11-percussioni.md](11-percussioni.md) | percussioni extra per 8 generi (808 lungo, rimshot, shaker, tom, tamburello, cowbell, conga, piatti): ricette di sintesi Tone.js, cosa richiede campioni, ordine consigliato, impatto su UI sequencer e formato progetto |
+| [13-accordi-arpeggiatore-sidechain.md](13-accordi-arpeggiatore-sidechain.md) | accordi con un clic e 10 giri pronti (gradi romani, emozioni, generi), arpeggiatore, compressore e "pompa" sidechain (3 strade, valori per genere), errori da evitare; confronto Ableton/FL/GarageBand |
 | [rag-fonti.md](rag-fonti.md) | biblioteca dell'assistente: fonti a licenza libera (e quelle escluse), modelli di embedding multilingue, ricerca combinata, licenze e crediti |
 | [verifica-schede.md](verifica-schede.md) | controllo dei fatti e delle fonti delle prime 90 schede (versione corta) in `knowledge/cards/` |
 | [approfondimenti-basi-armonia-melodia.md](approfondimenti-basi-armonia-melodia.md) | ricerca per ampliare le schede di basi, armonia e melodia |
@@ -77,9 +78,10 @@ UX
 - Registrazione da microfono (`UserMedia` + `Recorder` o AudioWorklet) con compensazione latenza; registrazione MIDI live.
 - Input da tastiera MIDI (Web MIDI API), import/export `.mid` (`@tonejs/midi`).
 - Quantizzazione, swing, editor velocity, accordi a un click, arpeggiatore (`Pattern`), "adatta alla scala".
+  Dettagli e valori consigliati per accordi/giri, arpeggiatore e sidechain in `13`.
 - LFO assegnabile, glide/portamento, editing completo FM.
 - Effetti: Chorus, Phaser, Flanger (via Chorus+feedback), Tremolo, Vibrato, BitCrusher, AutoPanner; EQ parametrico; ordine libero.
-- Sidechain (finto a tempo, poi `Follower`), compressore per traccia.
+- Sidechain (finto a tempo, poi `Follower`), compressore per traccia (vedi `13`).
 - Bus/gruppi e send/return (`Channel.send/receive`), vista mixer completa, analizzatore `FFT`.
 - Automazione con curve a punti (volume, pan, cutoff, wet).
 - Export MP3 (lamejs / mp3-encoder WASM), salvataggio diretto su file (File System Access, solo Chromium), progetti `.zip` con audio.

@@ -313,7 +313,7 @@ Un punto dopo una nota allunga la sua durata della metà: un quarto col punto du
 Un errore comune è pensare che "sedicesimi" voglia dire 16 battiti: sono 16 parti di una battuta, quattro per battito. Un altro è confondere le terzine in 4/4 con gli ottavi del 6/8: sono simili all'orecchio, ma si scrivono in modo diverso.
 
 ### Nell'app
-In Music Studio ogni casella della griglia della batteria è un sedicesimo, quindi una battuta ha 16 caselle. Le terzine e lo swing non ci sono: i colpi cadono sempre sulla griglia dei sedicesimi. Nel piano roll le note possono avere la lunghezza che vuoi, sulla stessa griglia.
+In Music Studio ogni casella della griglia della batteria è un sedicesimo, quindi una battuta ha 16 caselle. Le terzine non ci sono: i colpi si scrivono sempre sulla griglia dei sedicesimi. Lo swing (cursore "Swing" accanto alla velocità) li fa poi suonare un po' più tardi "in mezzo", senza spostarli sulla griglia. Nel piano roll le note possono avere la lunghezza che vuoi, sulla stessa griglia.
 
 ## dinamica | Dinamica e intensità
 parole: dinamica, intensità, forte, piano, volume delle note, velocity, accento, accenti, più forte, più piano, crescendo, suona meccanico, suona finto, tutte le note uguali, suona da robot, renderla più umana

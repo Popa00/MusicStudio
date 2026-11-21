@@ -13,6 +13,7 @@ Non serve un account, non serve internet (dopo l'installazione) e nessun dato la
 - **Piano roll** per melodie e accordi: disegni, sposti e allunghi le note con il mouse. Le note della scala scelta sono evidenziate.
 - **Blocca sulla scala**: le note restano sempre "intonate" con il resto del brano, anche se non conosci la teoria.
 - **Intensità** di ogni nota e di ogni colpo, per un suono meno meccanico.
+- **Swing**: un cursore accanto alla velocità fa "dondolare" il ritmo (i colpi in mezzo arrivano un po' più tardi, lungo-corto), su ottavi o sedicesimi. I ritmi pronti di hip-hop, lo-fi e house propongono lo swing tipico del genere, e nel mixer ogni traccia può seguirlo di più o di meno.
 - **Tracce percussione**: un singolo suono di batteria suonato come uno strumento, con effetti e volume tutti suoi.
 
 **Suonare**
@@ -21,7 +22,7 @@ Non serve un account, non serve internet (dopo l'installazione) e nessun dato la
 
 **Rifinire**
 - **Effetti** per ogni traccia: riverbero, eco (delay), filtro, equalizzatore e distorsione.
-- **Mixer** con volume, posizione sinistra/destra (pan), muto, solo e indicatori di livello. Un limiter sul volume generale evita le distorsioni.
+- **Mixer** con volume, posizione sinistra/destra (pan), swing della traccia, muto, solo e indicatori di livello. Un limiter sul volume generale evita le distorsioni.
 
 **Lavorare comodi**
 - Annulla e ripeti, copia e incolla, selezione di più note, metronomo e modalità "Solo pattern" per ascoltare in loop solo quello che stai modificando.

@@ -2,7 +2,7 @@ import { applyRhythm } from '../../project/ops/drumRhythm'
 import { findGenre } from '../../project/rhythms/genres'
 import type { RhythmVariant } from '../../project/rhythms/build'
 import { useProjectStore } from '../projectStore'
-import { changeBpm } from './projectActions'
+import { changeBpm, changeSwing } from './projectActions'
 
 const store = () => useProjectStore.getState()
 
@@ -16,4 +16,10 @@ export function applyGenreRhythm(patternId: string, genreId: string, variant: Rh
 export function applyGenreTempo(genreId: string): void {
   const genre = findGenre(genreId)
   if (genre) changeBpm(genre.bpm)
+}
+
+/** Mette lo swing tipico del genere (se il genere ne ha uno). */
+export function applyGenreSwing(genreId: string): void {
+  const swing = findGenre(genreId)?.swing
+  if (swing) changeSwing(swing)
 }

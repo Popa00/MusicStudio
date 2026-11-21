@@ -8,7 +8,7 @@ import { normalizeProject } from './normalize'
 const synth = { preset: '', waveform: 'sine' as const, attack: 0.01, decay: 0.1, sustain: 0.5, release: 0.1, cutoff: 1000, resonance: 1 }
 
 function withVelocities(velocities: number[]): Project {
-  const track: Track = { id: 't', name: 't', kind: 'synth', mixer: { volumeDb: 0, pan: 0, mute: false, solo: false }, effects: [], synth }
+  const track: Track = { id: 't', name: 't', kind: 'synth', mixer: { volumeDb: 0, pan: 0, mute: false, solo: false, swing: 1 }, effects: [], synth }
   const notes = velocities.map((velocity, i) => ({ id: `n${i}`, pitch: 60, start: i, duration: 1, velocity }))
   const pattern: Pattern = { id: 'p', trackId: 't', name: 'p', lengthBars: 1, kind: 'notes', notes }
   return { ...createEmptyProject(), tracks: [track], patterns: [pattern], clips: [] }
