@@ -1,10 +1,12 @@
 .piano-roll__header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
+  gap: 8px 16px;
 }
 
 .piano-roll__header h3 {
+  flex-basis: 100%;
   margin: 0;
   font-size: 1rem;
 }

@@ -12,6 +12,8 @@ Non serve un account, non serve internet (dopo l'installazione) e nessun dato la
 - **Ritmi pronti** per 8 generi (pop, hip-hop, lo-fi, house, techno, reggaeton, rock, trap), ognuno in versione *Base* e *Ricco*.
 - **Piano roll** per melodie e accordi: disegni, sposti e allunghi le note con il mouse. Le note della scala scelta sono evidenziate.
 - **Blocca sulla scala**: le note restano sempre "intonate" con il resto del brano, anche se non conosci la teoria.
+- **Accordi con un clic**: sopra il piano roll ci sono i 7 accordi della scala del brano. Ne scegli uno, lo senti, e cliccando nella griglia lo metti intero ("Più colore" aggiunge la settima).
+- **Giri di accordi pronti**: 10 giri famosi con un nome che dice l'emozione (*Pop luminoso*, *Malinconico*, *Drammatico*…). Un clic li scrive nel pattern, un accordo per battuta, con le note già sistemate perché passino morbide da un accordo all'altro.
 - **Intensità** di ogni nota e di ogni colpo, per un suono meno meccanico.
 - **Swing**: un cursore accanto alla velocità fa "dondolare" il ritmo (i colpi in mezzo arrivano un po' più tardi, lungo-corto), su ottavi o sedicesimi. I ritmi pronti di hip-hop, lo-fi e house propongono lo swing tipico del genere, e nel mixer ogni traccia può seguirlo di più o di meno.
 - **Tracce percussione**: un singolo suono di batteria suonato come uno strumento, con effetti e volume tutti suoi.

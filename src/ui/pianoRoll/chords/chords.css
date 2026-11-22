@@ -1,0 +1,125 @@
+.chord-panel {
+  margin: 10px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.chord-panel__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.chord-panel__header h4 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.chord-panel__tabs {
+  display: flex;
+  gap: 2px;
+}
+
+.chord-panel__tabs button:first-child {
+  border-radius: 6px 0 0 6px;
+}
+
+.chord-panel__tabs button:last-child {
+  border-radius: 0 6px 6px 0;
+}
+
+.chord-strip__chords {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
+  gap: 6px;
+}
+
+.chord-strip__chord {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 4px;
+  line-height: 1.2;
+}
+
+.chord-strip__name {
+  font-weight: 600;
+}
+
+.chord-strip__roman {
+  font-size: 0.75rem;
+  opacity: 0.75;
+}
+
+.chord-strip__options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 8px;
+}
+
+.chord-strip__lengths {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.chord-strip__label {
+  color: var(--text-muted);
+  margin-right: 6px;
+}
+
+.chord-strip .hint,
+.progressions .hint {
+  margin: 8px 0 0;
+}
+
+.progressions .hint {
+  margin: 0 0 8px;
+}
+
+.progressions__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 8px;
+}
+
+.progressions__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 8px 10px;
+  text-align: left;
+}
+
+.progressions__name {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.progressions__roman,
+.progressions__mood {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.progressions__chords {
+  font-size: 0.85rem;
+}
+
+.piano-roll__help {
+  margin: 4px 0 8px;
+}
+
+.piano-roll__help summary {
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}

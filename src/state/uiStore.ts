@@ -4,6 +4,8 @@ import type { NoteInput } from '../project/ops/notes'
 
 export type PlayMode = 'song' | 'pattern'
 export type Panel = 'editor' | 'effects' | 'mixer'
+/** Quanto dura un accordo messo con un clic. */
+export type ChordLength = 'bar' | 'half' | 'beat'
 
 /** Note copiate (Ctrl+C) e dove incollarle la prossima volta. */
 export interface NoteClipboard {
@@ -35,6 +37,11 @@ interface UiState {
   drumRows: Record<string, DrumVoiceId[]>
   /** Pannello dell'assistente aperto. */
   assistantOpen: boolean
+  /** Accordo scelto nella striscia (grado della scala, 0 = primo): un clic nel piano roll lo mette lì. */
+  chordStamp: number | null
+  /** "Più colore": gli accordi hanno anche la settima. */
+  chordSeventh: boolean
+  chordLength: ChordLength
   set: (changes: Partial<Omit<UiState, 'set'>>) => void
 }
 
@@ -52,5 +59,8 @@ export const useUiStore = create<UiState>()((set) => ({
   scaleLock: true,
   drumRows: {},
   assistantOpen: false,
+  chordStamp: null,
+  chordSeventh: false,
+  chordLength: 'bar',
   set: (changes) => set(changes),
 }))

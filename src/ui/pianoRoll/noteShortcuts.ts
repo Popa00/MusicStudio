@@ -66,6 +66,11 @@ export function handleNoteShortcut(e: KeyboardEvent): boolean {
   if (noteDrag.active && ctrl && (e.code === 'KeyZ' || e.code === 'KeyY')) return true
   const ctrlAction = ctrl && !e.shiftKey ? CTRL_ACTIONS[e.code] : undefined
   if (ctrlAction) return ctrlAction(patternId)
+  // Esc toglie l'accordo scelto nella striscia "Accordi": si torna a disegnare note singole.
+  if (e.code === 'Escape' && !ctrl && useUiStore.getState().chordStamp !== null) {
+    useUiStore.getState().set({ chordStamp: null })
+    return true
+  }
   if (ctrl || selectedNotes(patternId).length === 0) return false
   if (e.code === 'Delete' || e.code === 'Backspace') {
     deleteSelectedNotes(patternId)

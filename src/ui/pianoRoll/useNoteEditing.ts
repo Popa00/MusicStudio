@@ -1,15 +1,16 @@
 import { useRef, useState, type PointerEvent } from 'react'
 import { previewNote } from '../../audio/live'
 import { DEFAULT_NOTE_VELOCITY } from '../../music/velocity'
-import { findPattern } from '../../project/ops/helpers'
+import { findPattern, findTrack } from '../../project/ops/helpers'
 import type { Note, NotePatternData } from '../../project/types'
+import { stampChord } from '../../state/actions/chordActions'
 import { changeNote, createNote, deleteNote } from '../../state/actions/noteActions'
 import { dragNoteLengths, setNoteSelection } from '../../state/actions/noteSelectionActions'
 import { finishScaleDrag, lockPitch } from '../../state/actions/scaleLockActions'
 import { useProjectStore } from '../../state/projectStore'
 import { useUiStore } from '../../state/uiStore'
 import { noteDrag } from './dragState'
-import { cellAt } from './geometry'
+import { cellAt, PIANO_RANGE } from './geometry'
 import { boxRect, isNearRightEdge, moveGroup, selectInBox, startOnNote, toggleInSelection, type BoxRect, type Drag, type Point } from './noteDragModes'
 
 function localPoint(e: PointerEvent<HTMLDivElement>): Point {
@@ -58,6 +59,10 @@ export function useNoteEditing(trackId: string, pattern: NotePatternData, totalS
       return begin(d)
     }
     if (additive) return begin({ mode: 'box', anchor: point, base: e.shiftKey ? useUiStore.getState().selectedNoteIds : [] })
+    // Con un accordo scelto nella striscia, il clic sul vuoto mette l'accordo intero.
+    if (useUiStore.getState().chordStamp !== null && findTrack(useProjectStore.getState().project, trackId)?.kind === 'synth') {
+      return stampChord(trackId, pattern.id, cell.step, cell.pitch, PIANO_RANGE)
+    }
     const duration = Math.min(useUiStore.getState().noteLength, totalSteps - cell.step)
     const pitch = lockPitch(cell.pitch)
     const noteId = createNote(pattern.id, { pitch, start: cell.step, duration, velocity: DEFAULT_NOTE_VELOCITY }, key)

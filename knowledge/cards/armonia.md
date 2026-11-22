@@ -16,7 +16,7 @@ Le triadi sono di quattro tipi, che si distinguono contando i semitoni dalla fon
 Un errore comune è chiamare accordo una nota sola. Un altro è confondere accordo e arpeggio: l'arpeggio è un accordo "spezzato", con le note suonate una dopo l'altra invece che insieme. L'armonia ha due dimensioni: quella "verticale", le note suonate insieme, e quella "orizzontale", il modo in cui gli accordi si susseguono.
 
 ### Nell'app
-In Music Studio un accordo si disegna nel piano roll mettendo più note una sopra l'altra nello stesso punto. L'assistente riconosce questi accordi: maggiori, minori (m), diminuiti (dim), aumentati (+), sus2, sus4, 7, maj7, m7, m7b5, anche in rivolto (scritti per esempio "Do/Mi").
+In Music Studio un accordo si disegna nel piano roll mettendo più note una sopra l'altra nello stesso punto, oppure con un clic: scegli l'accordo nel riquadro "Accordi" sopra il piano roll e clicca nella griglia. L'assistente riconosce questi accordi: maggiori, minori (m), diminuiti (dim), aumentati (+), sus2, sus4, 7, maj7, m7, m7b5, anche in rivolto (scritti per esempio "Do/Mi").
 
 ## triade-maggiore-minore | Accordi maggiori e minori
 parole: accordo maggiore, accordo minore, triade, maggiore, minore, terza maggiore, terza minore, Lam, Do, m, accordo triste, accordo allegro, differenza tra maggiore e minore, fa maggiore, fa minore
@@ -52,7 +52,7 @@ In La minore naturale i sette accordi sono: i Lam (La Do Mi), ii° Sidim (Si Re 
 Gli accordi si indicano con numeri romani: maiuscolo per i maggiori (I, IV, V), minuscolo per i minori (ii, iii, vi), con il segno ° per i diminuiti e + per gli aumentati. Il vantaggio è che un giro scritto in numeri vale in ogni tonalità. Aggiungendo la settima, in una scala maggiore si ottengono maj7 sul I e IV, 7 sul V, m7 sul ii, iii e vi, semidiminuito sul vii. Errori comuni: usare il Sidim come accordo di riposo (è instabile) e confondere iii (minore) con III (maggiore).
 
 ### Nell'app
-L'assistente di Music Studio conosce gli accordi della scala scelta per il brano (maggiore o minore; per le pentatoniche non ci sono accordi suggeriti). L'app scrive il diminuito attaccato, per esempio "Sidim". Con "Blocca sulla scala" acceso, tutte le note di questi sette accordi si possono disegnare senza problemi.
+Sopra il piano roll di una traccia strumento c'è il riquadro "Accordi": in "Un accordo alla volta" ci sono i sette accordi della scala del brano: nome grande e numero romano piccolo. Con una pentatonica la striscia usa la scala di sette note da cui deriva. Clicca un accordo per sentirlo, poi clicca nella griglia: l'accordo intero appare dove clicchi. "Più colore" aggiunge la settima; i pulsanti "1 battuta", "½ battuta" e "1 battito" scelgono quanto dura. Clicca di nuovo il pulsante dell'accordo per tornare alle note singole. L'app scrive il diminuito attaccato, per esempio "Sidim".
 
 ## accordi-do-maggiore-la-minore | Accordi in Do maggiore e in La minore (tabella)
 parole: tabella accordi, accordi di do maggiore, accordi di la minore, quali accordi in la minore, fa maggiore o fa minore, fa in la minore, mi maggiore in la minore, accordo giusto, accordo sbagliato, l'accordo stona, Lam Fa Do Sol
@@ -112,7 +112,7 @@ I giri si scrivono con i numeri romani, così valgono in ogni tonalità. In Do m
 Il blues a 12 battute in Do, in una versione diffusa, è: Do Do Do Do / Fa Fa Do Do / Sol Fa Do Do, di solito con accordi di settima. Il giro "andaluso" in La minore scende Lam Sol Fa Mi, con il Mi maggiore (Mi Sol♯ Si) alla fine. Un giro di tre accordi si scrive spesso su quattro battute ripetendone uno, per esempio I-IV-V-V.
 
 ### Variare un giro ed errori comuni
-Per trovare un giro tuo, parti da uno famoso e cambia un solo accordo, scegliendone uno con la stessa funzione: per esempio Rem al posto di Fa, perché entrambi preparano la dominante. Errori comuni: cambiare tutti gli accordi insieme; aspettarsi che un giro famoso basti da solo a fare un bel brano; usare accordi fuori scala senza volerlo. In Music Studio scrivi un pattern di 4 battute con un accordo per battuta; per provare una variante copia il pattern e ritocca la copia. (Ctrl+D incolla le note subito dopo l'ultima: dentro un pattern di 4 battute pieno la copia non entra, servirebbe un pattern di 8 battute.)
+Per trovare un giro tuo, parti da uno famoso e cambia un solo accordo, scegliendone uno con la stessa funzione: per esempio Rem al posto di Fa, perché entrambi preparano la dominante. Errori comuni: cambiare tutti gli accordi insieme; aspettarsi che un giro famoso basti da solo a fare un bel brano; usare accordi fuori scala senza volerlo. In Music Studio, nel riquadro "Accordi" sopra il piano roll, premi "Giri pronti": un clic scrive il giro nel pattern, un accordo per battuta. Oppure mettili uno per battuta con "Un accordo alla volta". Per provare una variante copia il pattern e ritocca la copia. (Ctrl+D incolla le note subito dopo l'ultima: dentro un pattern di 4 battute pieno la copia non entra, servirebbe un pattern di 8 battute.)
 
 ## giri-con-nomi | Giri di accordi pronti in Do maggiore e in La minore
 parole: giri pronti, giri famosi, progressioni famose, accordi da usare subito, giro pop, giro triste, giro blues, giro andaluso, ii V I, dammi un giro di accordi, non so che accordi mettere
@@ -127,7 +127,7 @@ I-V-vi-IV: Do Sol Lam Fa, uno dei giri più usati nel pop. vi-IV-I-V: Lam Fa Do 
 i-VI-III-VII: Lam Fa Do Sol, molto usato in pop ed elettronica. i-VII-VI-V: Lam Sol Fa Mi, il giro "andaluso", che scende; l'ultimo accordo è Mi maggiore (Mi Sol♯ Si). i-iv-V-i: Lam Rem Mi Lam, una chiusura forte, sempre con Mi maggiore. Ricorda: in La minore il Fa è maggiore (Fa La Do), il Rem è minore (Re Fa La).
 
 ### Errori comuni e uso nell'app
-Errori comuni: scrivere Fa minore in La minore; dimenticare che Mi maggiore contiene il Sol♯, una nota fuori dalla scala naturale. In Music Studio il Sol# si scrive solo con "Blocca sulla scala" spento. Disegna il giro in un pattern di 4 battute e ascoltalo con "Ripeti parte". Per provare una variante copia il pattern e cambia un accordo nella copia (Ctrl+D non basta: in un pattern di 4 battute pieno la copia non entra).
+Errori comuni: scrivere Fa minore in La minore; dimenticare che Mi maggiore contiene il Sol♯, una nota fuori dalla scala naturale. In Music Studio molti di questi giri sono in "Giri pronti", nel riquadro "Accordi" sopra il piano roll, con un nome che dice l'emozione: per esempio "Pop luminoso" (I-V-vi-IV), "Emotivo ed epico" (i-VI-III-VII), "Anni '50" e "Drammatico" (l'andaluso, che mette da solo il Mi maggiore). Un clic scrive il giro nella scala del brano, un accordo per battuta; un giro pensato in minore, in un brano maggiore, usa la minore relativa (stesse note). A mano il Sol# si scrive solo con "Blocca sulla scala" spento. Ascolta il giro con "Ripeti parte". Per provare una variante copia il pattern e cambia un accordo nella copia (Ctrl+D non basta: in un pattern di 4 battute pieno la copia non entra).
 
 ## cadenza | Cadenza
 parole: cadenza, chiusura, finale, conclusione, frase che finisce, V-I, cadenza perfetta, cadenza autentica, cadenza plagale, semicadenza, cadenza d'inganno, il pezzo non finisce, suona sospeso, come chiudere il brano
@@ -187,7 +187,7 @@ Una triade ha tre posizioni. Posizione fondamentale: la fondamentale al basso (D
 I rivolti servono a collegare gli accordi con movimenti piccoli, così i passaggi suonano più fluidi. Cambiano anche un po' il colore: con la fondamentale al basso l'accordo suona più solido, in rivolto più leggero e "in movimento". Secondo una lunga tradizione teorica, un accordo in rivolto mantiene la stessa funzione: Do/Mi resta un accordo di tonica. Il voicing (disposizione) è il modo di distribuire le note: strette vicine oppure larghe, anche raddoppiando una nota in un'altra ottava.
 
 ### Errori comuni e app
-Un errore comune è credere che il rivolto cambi il nome dell'accordo: cambia solo la nota al basso. Un altro è pensare di aver sbagliato quando si sposta una nota di ottava: l'accordo è lo stesso. In Music Studio basta selezionare una nota dell'accordo e spostarla di un'ottava con Shift e la freccia su o giù. L'assistente riconosce i rivolti e li scrive con la barra, per esempio "Do/Mi".
+Un errore comune è credere che il rivolto cambi il nome dell'accordo: cambia solo la nota al basso. Un altro è pensare di aver sbagliato quando si sposta una nota di ottava: l'accordo è lo stesso. In Music Studio basta selezionare una nota dell'accordo e spostarla di un'ottava con Shift e la freccia su o giù. I "Giri pronti" scelgono da soli i rivolti, così le note si muovono poco da un accordo all'altro; con "Un accordo alla volta" la nota più bassa è quella della riga dove clicchi. L'assistente riconosce i rivolti e li scrive con la barra, per esempio "Do/Mi".
 
 ## settima | Accordi di settima
 parole: settima, accordi di settima, maj7, m7, 7, accordo jazz, accordo morbido, seventh chord, settima di dominante, sol7, quattro note, accordi più ricchi, suono jazz, lo-fi
@@ -202,7 +202,7 @@ Da Do: settima maggiore, maj7 (Do Mi Sol Si); settima di dominante, 7 (Do Mi Sol
 Nella scala di Do maggiore, aggiungendo la settima sempre con note della scala: Domaj7 (Do Mi Sol Si), Rem7 (Re Fa La Do), Mim7 (Mi Sol Si Re), Famaj7 (Fa La Do Mi), Sol7 (Sol Si Re Fa), Lam7 (La Do Mi Sol), Sim7b5 (Si Re Fa La). In La minore sono le stesse: Lam7, Sim7b5, Domaj7, Rem7, Mim7, Famaj7, Sol7. Sol7 è l'unica settima di dominante della scala: contiene il tritono Si-Fa e spinge verso Do.
 
 ### Errori comuni e app
-L'errore più comune è confondere Do7 (con il Si♭) e Domaj7 (con il Si): la settima "sbagliata" cambia tutto il colore. Il blues usa settime di dominante su tutti gli accordi (Do7, Fa7, Sol7), con note fuori dalla scala maggiore. In Music Studio le settime della scala si scrivono con "Blocca sulla scala" acceso; per Do7, che ha il Si♭, il blocco va spento. L'assistente riconosce 7, maj7, m7 e m7b5.
+L'errore più comune è confondere Do7 (con il Si♭) e Domaj7 (con il Si): la settima "sbagliata" cambia tutto il colore. Il blues usa settime di dominante su tutti gli accordi (Do7, Fa7, Sol7), con note fuori dalla scala maggiore. In Music Studio le settime della scala si mettono con un clic: accendi "Più colore" nel riquadro "Accordi" sopra il piano roll. Il giro pronto "Jazz morbido" (ii7-V7-Imaj7-vi7) le usa già. Per Do7, che ha il Si♭ fuori dalla scala, va disegnato a mano con "Blocca sulla scala" spento. L'assistente riconosce 7, maj7, m7 e m7b5.
 
 ## sus | Accordi sospesi (sus2, sus4)
 parole: sus, sus2, sus4, sospeso, accordo sospeso, senza terza, aperto, suspended, né maggiore né minore, accordo vuoto, suono aperto, accordo ambiguo

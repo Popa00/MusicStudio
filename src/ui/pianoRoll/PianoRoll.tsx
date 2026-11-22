@@ -2,6 +2,9 @@ import { useEffect, useRef } from 'react'
 import { findPattern } from '../../project/ops/helpers'
 import type { NotePatternData } from '../../project/types'
 import { useProjectStore } from '../../state/projectStore'
+import { useUiStore } from '../../state/uiStore'
+import { ChordPanel } from './chords/ChordPanel'
+import './chords/chords.css'
 import { NoteGrid } from './NoteGrid'
 import { NoteVelocityLane } from './NoteVelocityLane'
 import { PianoKeys } from './PianoKeys'
@@ -28,6 +31,8 @@ export function PianoRoll({ trackId, pattern, showScale = true }: PianoRollProps
     const notes = opened?.kind === 'notes' ? opened.notes : []
     const center = notes.length ? notes.reduce((sum, n) => sum + n.pitch, 0) / notes.length : 64
     el.scrollTop = scrollTopFor(center, el.clientHeight)
+    // Aprendo un altro pattern si riparte dalle note singole: un accordo scelto prima non deve sorprendere.
+    useUiStore.getState().set({ chordStamp: null })
   }, [pattern.id])
 
   return (
@@ -36,13 +41,17 @@ export function PianoRoll({ trackId, pattern, showScale = true }: PianoRollProps
         <h3>Note</h3>
         {showScale && <ScaleSelector patternId={pattern.id} />}
       </div>
-      <p className="hint">
-        Clicca per aggiungere una nota (trascina per allungarla) · trascina una nota per spostarla · bordo destro per
-        allungarla · clic destro per cancellarla · Shift + clic o Shift + trascina sul vuoto per selezionarne più insieme
-        (poi trascina, frecce, Canc, Ctrl+C/V, Ctrl+D) · nella striscia in basso trascina le barrette per rendere una nota
-        più forte o più leggera · suona con i tasti A-K (Z/X cambiano ottava) · con "Blocca sulla scala" le note restano
-        sempre sulle note della scala (righe chiare).
-      </p>
+      {showScale && <ChordPanel trackId={trackId} patternId={pattern.id} />}
+      <details className="piano-roll__help">
+        <summary>Come si usa il piano roll</summary>
+        <p className="hint">
+          Clicca per aggiungere una nota (trascina per allungarla) · trascina una nota per spostarla · bordo destro per
+          allungarla · clic destro per cancellarla · Shift + clic o Shift + trascina sul vuoto per selezionarne più insieme
+          (poi trascina, frecce, Canc, Ctrl+C/V, Ctrl+D) · nella striscia in basso trascina le barrette per rendere una nota
+          più forte o più leggera · suona con i tasti A-K (Z/X cambiano ottava) · con "Blocca sulla scala" le note restano
+          sempre sulle note della scala (righe chiare).
+        </p>
+      </details>
       <div className="piano-roll__scroll" ref={scrollRef}>
         <div className="piano-roll__body">
           <PianoKeys trackId={trackId} />

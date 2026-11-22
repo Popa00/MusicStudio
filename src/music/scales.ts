@@ -14,7 +14,7 @@ export const SCALE_LABELS: Record<ScaleType, string> = {
   none: 'Nessuna (tutte le note)',
   major: 'Maggiore (allegra)',
   minor: 'Minore (malinconica)',
-  pentatonicMajor: 'Pentatonica maggiore (difficile sbagliare)',
+  pentatonicMajor: 'Pentatonica maggiore (5 note, stanno sempre bene)',
   pentatonicMinor: 'Pentatonica minore (blues, rock)',
 }
 
