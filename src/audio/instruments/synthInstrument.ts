@@ -31,8 +31,8 @@ function frequency(pitch: number): number {
   return Tone.Frequency(pitch, 'midi').toFrequency()
 }
 
-function createPoly(settings: SynthSettings, output: Tone.InputNode): Tone.PolySynth {
-  const poly = new Tone.PolySynth(Tone.Synth, toVoiceOptions(settings)).connect(output)
+function createPoly(settings: SynthSettings, output: Tone.InputNode, arpeggio = false): Tone.PolySynth {
+  const poly = new Tone.PolySynth(Tone.Synth, toVoiceOptions(settings, arpeggio)).connect(output)
   poly.maxPolyphony = MAX_VOICES
   return poly
 }
@@ -41,13 +41,15 @@ function createPoly(settings: SynthSettings, output: Tone.InputNode): Tone.PolyS
  * Voci leggere → un filtro unico → volume. Le note suonate dal vivo (tastiera, piano roll) usano
  * un secondo PolySynth, creato solo al primo uso: se condividessero le voci con il brano, il
  * rilascio di una nota del brano potrebbe colpire una nota suonata dal vivo sulla stessa altezza.
+ * Con l'arpeggio acceso le note del brano hanno un attacco corto; quelle dal vivo restano come il suono.
  */
-export function createSynthInstrument(settings: SynthSettings): Instrument {
+export function createSynthInstrument(settings: SynthSettings, arpeggio = false): Instrument {
   const output = new Tone.Volume(synthLevelDb(settings))
   const filter = new Tone.Filter(toFilterOptions(settings)).connect(output)
-  const sequenced = createPoly(settings, filter)
+  const sequenced = createPoly(settings, filter, arpeggio)
   let live: Tone.PolySynth | null = null
   let current = settings
+  let currentArp = arpeggio
   const livePoly = () => (live ??= createPoly(current, filter))
 
   return {
@@ -65,9 +67,14 @@ export function createSynthInstrument(settings: SynthSettings): Instrument {
       live?.releaseAll()
     },
     update: (track) => {
-      if (track.kind !== 'synth' || track.synth === current) return
+      if (track.kind !== 'synth') return
+      const arp = track.arp?.on ?? false
+      if (track.synth === current && arp === currentArp) return
+      // Accendendo l'arpeggio, l'accordo che sta suonando sfuma: altrimenti resterebbe sotto le note dell'arpeggio.
+      if (arp && !currentArp) sequenced.releaseAll(Tone.now())
       current = track.synth
-      sequenced.set(toVoiceOptions(current))
+      currentArp = arp
+      sequenced.set(toVoiceOptions(current, arp))
       live?.set(toVoiceOptions(current))
       // Mai filter.set(): con "rolloff" Tone ricrea i filtri a ogni chiamata (click e nodi orfani).
       filter.frequency.rampTo(current.cutoff, 0.05)

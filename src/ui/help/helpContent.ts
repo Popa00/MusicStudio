@@ -20,6 +20,7 @@ export const GLOSSARY: [string, string][] = [
   ['Traccia', 'Una "corsia" con un solo strumento: batteria, basso, accordi, melodia…'],
   ['Scala / Tonalità', 'L\'insieme di note che "stanno bene insieme". Maggiore suona allegra, minore malinconica.'],
   ['Accordo / Giro', 'Accordo: più note suonate insieme. Giro di accordi: una sequenza di accordi che si ripete (spesso 4, uno per battuta). I numeri romani (I, IV, V, vi…) dicono su quale nota della scala è costruito l’accordo: maiuscolo = maggiore (allegro), minuscolo = minore (triste).'],
+  ['Arpeggio', 'Le note di un accordo suonate una dopo l’altra invece che insieme: da un accordo fermo esce un motivo che scorre. Lo trovi sotto il suono di ogni strumento: accendilo e gli accordi del piano roll si sentono nota per nota (le note salvate non cambiano).'],
   ['Preset', 'Un suono già pronto dello strumento, da usare così o da ritoccare.'],
   ['Attacco / Rilascio', 'Quanto velocemente una nota entra e quanto continua a suonare dopo averla lasciata.'],
   ['Percussione', 'Una traccia con un solo suono di batteria, suonato come uno strumento: il Do centrale è il suono originale, le note più alte lo rendono più acuto. Ha effetti, volume e pan tutti suoi.'],

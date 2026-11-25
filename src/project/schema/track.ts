@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { ARP_MODES, type ArpSettings } from '../../music/arpeggio'
 import { DRUM_VOICES } from '../../music/drumPattern'
 import { LIMITS } from '../limits'
 import { effectSchema } from './effects'
@@ -15,6 +16,15 @@ export const synthSettingsSchema = z.object({
   cutoff: z.number().min(50).max(18000),
   resonance: z.number().min(0.1).max(15),
 })
+
+/** Arpeggio: le note degli accordi suonate una alla volta (vedi src/music/arpeggio.ts). */
+export const arpSchema = z.object({
+  on: z.boolean(),
+  mode: z.enum(ARP_MODES),
+  rate: z.union([z.literal(1), z.literal(2), z.literal(4)]),
+  octaves: z.number().int().min(1).max(3),
+  gate: z.number().min(0.1).max(1),
+}) satisfies z.ZodType<ArpSettings>
 
 export const mixerSchema = z.object({
   volumeDb: z.number().min(-60).max(6),
@@ -39,6 +49,8 @@ export const synthTrackSchema = z.object({
   ...trackBase,
   kind: z.literal('synth'),
   synth: synthSettingsSchema,
+  // Facoltativo: i progetti salvati prima non ce l'hanno, e senza arpeggio suonano come allora.
+  arp: arpSchema.optional(),
 })
 
 /**

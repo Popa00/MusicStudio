@@ -3,6 +3,7 @@ import { findPreset, PRESET_CATEGORIES, SYNTH_PRESETS } from '../../project/synt
 import type { SynthTrack } from '../../project/types'
 import { applyPreset, setSynth } from '../../state/actions/trackActions'
 import { noFocus } from '../keepFocusOnMouseDown'
+import { ArpPanel } from './ArpPanel'
 import { SynthAdvanced } from './SynthAdvanced'
 import { SynthBasics } from './SynthBasics'
 import './synth.css'
@@ -37,6 +38,7 @@ export function SynthPanel({ track }: { track: SynthTrack }) {
         {advanced ? 'Nascondi avanzate' : 'Mostra avanzate'}
       </button>
       {advanced && <SynthAdvanced settings={settings} onChange={change} />}
+      <ArpPanel track={track} />
     </div>
   )
 }

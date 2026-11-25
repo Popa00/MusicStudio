@@ -1,4 +1,5 @@
 import type { DrumVoiceId } from '../../../src/music/drumPattern'
+import { DEFAULT_ARP } from '../../../src/music/arpeggio'
 import { DEFAULT_DRUM_VELOCITY, DEFAULT_NOTE_VELOCITY } from '../../../src/music/velocity'
 import { createEffectSettings } from '../../../src/project/effectDefaults'
 import { GENRE_RHYTHMS } from '../../../src/project/rhythms/genres'
@@ -69,6 +70,15 @@ function synthNote(presetName: string, pitches: number[], velocity = DEFAULT_NOT
   return b.project
 }
 
+/** Accordo di Do tenuto per due battute, con o senza arpeggio: i due devono avere un volume simile. */
+function chordWithArp(presetName: string, arp: boolean): Project {
+  const b = new TemplateBuilder('prova', 120)
+  const track = b.synth('Strumento', presetName)
+  b.project = { ...b.project, tracks: b.project.tracks.map((t) => (t.kind === 'synth' ? { ...t, arp: { ...DEFAULT_ARP, on: arp } } : t)) }
+  b.place(b.notePattern(track, 'accordo', [60, 64, 67].map((p) => [p, 0, 32, DEFAULT_NOTE_VELOCITY]), 2), 0)
+  return b.project
+}
+
 function withEffect(type: EffectSettings['type'], changes: Partial<EffectSettings>): EffectSettings {
   return { ...createEffectSettings(type), ...changes } as EffectSettings
 }
@@ -114,6 +124,13 @@ export const SCENARIOS: Scenario[] = [
     name: 'strumento-pluck-pan', category: 'strumenti', description: 'Preset "Pluck", accordo di Do con pan a destra (0,5)',
     expect: { singleHit: true }, build: () => synthNote('Pluck', [60, 64, 67], DEFAULT_NOTE_VELOCITY, 0.5),
   },
+  ...['Piano elettrico', 'Pluck', 'Pad atmosferico'].flatMap((preset) =>
+    [false, true].map((arp) => ({
+      name: `arpeggio-${preset.toLowerCase().replace(/\s+/g, '-')}-${arp ? 'acceso' : 'spento'}`, category: 'strumenti' as const,
+      description: `Preset "${preset}", accordo di Do per 2 battute, arpeggio ${arp ? 'acceso' : 'spento'}`,
+      expect: { mix: true }, build: () => chordWithArp(preset, arp),
+    })),
+  ),
   ...[1, 3, 8].map((decay) => ({
     name: `effetto-riverbero-${decay}s`, category: 'effetti' as const, description: `Battimani con riverbero di ${decay} s`,
     expect: { singleHit: true }, build: () => drumHit('clap', [withEffect('reverb', { decay, wet: 0.5 })]),

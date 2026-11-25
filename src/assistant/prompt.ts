@@ -34,14 +34,14 @@ function featureList(): string {
   const progressions = PROGRESSIONS.map((p) => p.name).join(', ')
   return `${FEATURES_TITLE}
 - Tracce di tre tipi: Batteria (griglia di caselle, un sedicesimo per casella; suoni: ${voices}), Strumento (sintetizzatore con suoni pronti), Percussione singola (un suono di batteria suonato con le note, per cambiarne l'intonazione).
-- Suoni pronti degli strumenti: ${presets}. Ogni suono si ritocca con manopole: forma d'onda, attacco, decadimento, sostegno, rilascio (come entra e sfuma la nota), filtro e risonanza (più scuro o più brillante).
+- Suoni pronti degli strumenti: ${presets}. Ogni suono si ritocca con manopole: forma d'onda, attacco, decadimento, sostegno, rilascio (come entra e sfuma la nota), filtro e risonanza (più scuro o più brillante). Sotto il suono c'è "Arpeggio": acceso, lo strumento suona le note degli accordi una alla volta in fila (Direzione: Su, Giù, Su e giù, A caso; Velocità: Veloce = sedicesimi, Media = ottavi, Lenta = quarti; Ottave 1-3; "Note lunghe" = staccate o legate). Le note nel piano roll restano accordi: spegnendolo si torna all'accordo; si sente anche nell'export. Funziona meglio con suoni brevi; i suoni lenti (pad) con l'arpeggio acceso vengono accorciati in automatico.
 - Ritmi pronti per genere: ${genres} (versione Base e Ricca).
 - Piano roll: si disegnano note di lunghezza a scelta, si selezionano, copiano e incollano; si sceglie la scala del brano e "Blocca sulla scala" tiene le note dentro la scala. Sopra il piano roll degli strumenti c'è il riquadro "Accordi" con due viste: "Un accordo alla volta" (i 7 accordi della scala: se ne sceglie uno e lo si mette con un clic nella griglia; "Più colore" aggiunge la settima; durata 1 battuta, ½ battuta o 1 battito) e "Giri pronti" (${progressions}: un clic scrive il giro nel pattern, un accordo per battuta). Ogni nota e ogni colpo ha un'intensità (più forte o più piano).
 - Pattern: brevi pezzi (da 1 a 8 battute) che si mettono come blocchi sulla linea del tempo per costruire il brano (fino a 128 battute); si possono copiare e variare.
 - Effetti per traccia: ${effects}.
 - Mixer: volume, posizione destra/sinistra, muto, assolo e "Swing" di ogni traccia (quanto segue lo swing del brano: 100% del tutto, 0% resta dritta). Velocità (BPM), swing (cursore accanto alla velocità: 0% dritto, più alto = i colpi in mezzo arrivano più tardi; su 1/8 o 1/16; i ritmi pronti di hip-hop, lo-fi e house propongono uno swing tipico) e metronomo. Ascolto da un punto qualsiasi del brano; "Ripeti parte" ascolta in loop solo alcune battute del brano.
 - Si salva su file e si esporta in WAV.
-L'APP NON HA (ancora): registrazione dal microfono, importazione di suoni propri, voce, automazioni (cambi di volume o effetti nel tempo), sidechain, arpeggiatore, tastiera MIDI, esportazione MP3.`
+L'APP NON HA (ancora): registrazione dal microfono, importazione di suoni propri, voce, automazioni (cambi di volume o effetti nel tempo), sidechain, tastiera MIDI, esportazione MP3.`
 }
 
 /**

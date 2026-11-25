@@ -1,8 +1,9 @@
+import type { ArpMode, ArpRate } from '../../music/arpeggio'
 import { EFFECT_INFO } from '../../project/effectDefaults'
 import { clipSpan } from '../../project/ops/clips'
 import { patternsOfTrack } from '../../project/ops/helpers'
 import { findPreset } from '../../project/synthPresets'
-import type { Pattern, Project, Track } from '../../project/types'
+import type { Pattern, Project, SynthTrack, Track } from '../../project/types'
 import { VOICE_LABELS } from '../../music/voiceLabels'
 import { describeDrumPattern } from './drumsText'
 import { barRangeLabel } from './format'
@@ -19,8 +20,17 @@ function instrumentLabel(track: Track): string {
   if (track.kind === 'drums') return 'batteria'
   if (track.kind === 'percussion') return `percussione singola (${VOICE_LABELS[track.sound.voice].name}; le note cambiano solo l'intonazione, Do4 = suono originale)`
   const preset = findPreset(track.synth.preset)
-  return `strumento, suono "${safeName(track.synth.preset)}"${preset ? `: ${preset.description.toLowerCase()}` : ''}`
+  return `strumento, suono "${safeName(track.synth.preset)}"${preset ? `: ${preset.description.toLowerCase()}` : ''}${arpLabel(track)}`
 }
+
+function arpLabel(track: SynthTrack): string {
+  if (!track.arp?.on) return ''
+  const { mode, rate, octaves } = track.arp
+  return `, ARPEGGIO acceso (${ARP_TEXT[mode]}, ${RATE_TEXT[rate]}, ${octaves} ottav${octaves === 1 ? 'a' : 'e'}): gli accordi si sentono nota per nota`
+}
+
+const ARP_TEXT: Record<ArpMode, string> = { up: 'su', down: 'giù', upDown: 'su e giù', random: 'a caso' }
+const RATE_TEXT: Record<ArpRate, string> = { 1: 'sedicesimi', 2: 'ottavi', 4: 'quarti' }
 
 function mixerLabel(track: Track): string {
   const { volumeDb, pan, mute, solo, swing } = track.mixer

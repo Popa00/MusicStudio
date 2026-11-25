@@ -1,6 +1,7 @@
 import { createPattern, createTrack } from '../factory'
 import { LIMITS } from '../limits'
-import { synthSettingsSchema } from '../schema/track'
+import { DEFAULT_ARP, type ArpSettings } from '../../music/arpeggio'
+import { arpSchema, synthSettingsSchema } from '../schema/track'
 import type { MixerSettings, Project, SynthSettings, TrackKind } from '../types'
 import { clampNumber, mapTrack, nextName } from './helpers'
 
@@ -50,5 +51,14 @@ export function updateSynth(project: Project, trackId: string, changes: Partial<
     if (t.kind !== 'synth') return t
     const parsed = synthSettingsSchema.safeParse({ ...t.synth, ...changes })
     return parsed.success ? { ...t, synth: parsed.data } : t
+  })
+}
+
+/** Cambia l'arpeggio di uno strumento (se manca parte dai valori predefiniti). Valori fuori range vengono ignorati. */
+export function updateArp(project: Project, trackId: string, changes: Partial<ArpSettings>): Project {
+  return mapTrack(project, trackId, (t) => {
+    if (t.kind !== 'synth') return t
+    const parsed = arpSchema.safeParse({ ...DEFAULT_ARP, ...t.arp, ...changes })
+    return parsed.success ? { ...t, arp: parsed.data } : t
   })
 }

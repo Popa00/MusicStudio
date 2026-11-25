@@ -2,7 +2,9 @@ import { songLengthBars } from '../project/ops/clips'
 import { findPattern } from '../project/ops/helpers'
 import { patternSteps } from '../project/ops/patternLength'
 import type { Pattern, Project } from '../project/types'
+import type { ArpSettings } from './arpeggio'
 import { hitsAt, type DrumVoiceId } from './drumPattern'
+import { notesStartingAt, trackArp } from './playableNotes'
 import { stepsPerBar } from './timing'
 
 export type TriggerEvent =
@@ -12,15 +14,13 @@ export type TriggerEvent =
 /** Cosa suonare: tutto il brano, oppure solo un pattern in loop. */
 export type PlayTarget = { mode: 'song' } | { mode: 'pattern'; patternId: string }
 
-/** Eventi che partono in un certo step di un pattern. */
-export function patternEventsAt(pattern: Pattern, step: number): TriggerEvent[] {
+/** Eventi che partono in un certo step di un pattern (con l'arpeggio della traccia, se acceso). */
+export function patternEventsAt(pattern: Pattern, step: number, arp?: ArpSettings): TriggerEvent[] {
   const trackId = pattern.trackId
   if (pattern.kind === 'drums') {
     return hitsAt(pattern.steps, step).map(({ voice, velocity }) => ({ kind: 'drum', trackId, voice, velocity }))
   }
-  return pattern.notes
-    .filter((n) => n.start === step)
-    .map((n) => ({ kind: 'note', trackId, pitch: n.pitch, durationSteps: n.duration, velocity: n.velocity }))
+  return notesStartingAt(pattern, step, arp).map((n) => ({ kind: 'note', trackId, pitch: n.pitch, durationSteps: n.duration, velocity: n.velocity }))
 }
 
 /** I pattern che suonano allo step `globalStep`, ognuno con lo step corrispondente al suo interno. */
@@ -42,7 +42,9 @@ export function patternsAtStep(project: Project, target: PlayTarget, globalStep:
 
 /** Tutti gli eventi da suonare allo step `globalStep` (contato dall'inizio). */
 export function eventsAtStep(project: Project, target: PlayTarget, globalStep: number): TriggerEvent[] {
-  return patternsAtStep(project, target, globalStep).flatMap(({ pattern, local }) => patternEventsAt(pattern, local))
+  return patternsAtStep(project, target, globalStep).flatMap(({ pattern, local }) =>
+    patternEventsAt(pattern, local, trackArp(project, pattern.trackId)),
+  )
 }
 
 /** Lunghezza del loop di riproduzione, in battute. */

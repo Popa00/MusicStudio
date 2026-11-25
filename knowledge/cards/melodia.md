@@ -115,13 +115,13 @@ fonti: Arpeggio (Wikipedia) <https://en.wikipedia.org/wiki/Arpeggio>; Chord (Wik
 Un arpeggio è un accordo suonato una nota alla volta invece che tutte insieme, salendo o scendendo. Servono almeno tre note diverse: con due sole note si parla di trillo o tremolo. La parola viene da "arpeggiare", cioè suonare come sull'arpa. Esempio: l'accordo di Do maggiore arpeggiato su due ottave è Do Mi Sol Do Mi Sol Do.
 
 ### A cosa serve
-L'arpeggio dà movimento e ritmo all'armonia, può fare da ornamento e permette di far sentire un accordo con strumenti che suonano una nota alla volta. È tipico di synth elettronici, chitarre e pianoforti. Molti sintetizzatori hanno un arpeggiatore, una funzione che arpeggia da sola le note tenute; Music Studio non ce l'ha, ma l'arpeggio si può disegnare a mano.
+L'arpeggio dà movimento e ritmo all'armonia, può fare da ornamento e permette di far sentire un accordo con strumenti che suonano una nota alla volta. È tipico di synth elettronici, chitarre e pianoforti. Molti sintetizzatori hanno un arpeggiatore, una funzione che arpeggia da sola le note tenute; anche Music Studio ne ha uno.
 
 ### Esempi in La minore
 Uno schema semplice "su e giù" per il giro Lam Fa Do Sol: sopra Lam La Do Mi Do; sopra Fa Fa La Do La; sopra Do Do Mi Sol Mi; sopra Sol Sol Si Re Si. Ripetuto in ottavi o sedicesimi dà una parte che scorre. Errori comuni: usare note fuori dall'accordo; lasciare tutte le intensità uguali, che rende l'arpeggio meccanico; dimenticare di cambiare le note quando cambia l'accordo.
 
 ### Nell'app
-In Music Studio disegna le note dell'arpeggio in fila nel piano roll, poi copia e incolla lo schema. Con "Blocca sulla scala" acceso, spostando l'arpeggio di tre gradi con la freccia su (tre pressioni) si ottiene l'accordo della scala tre gradi sopra: La Do Mi diventa Re Fa La, cioè da Lam a Rem. Suoni brevi e un po' di Delay (eco) lo rendono più vivo.
+In Music Studio ogni strumento ha, sotto il suono, il riquadro "Arpeggio": acceso, gli accordi del piano roll si sentono nota per nota. Si sceglie la Direzione (Su, Giù, Su e giù, A caso), la Velocità (Veloce = sedicesimi, Media = ottavi, Lenta = quarti), le Ottave (da 1 a 3) e "Note lunghe" (staccate o legate). Le note salvate restano accordi: spegnendolo si torna all'accordo, e l'export suona come si sente. Con suoni brevi (categoria "Suoni brevi") e un po' di Delay è più vivo; un suono che entra o sfuma lentamente, come un pad, con l'arpeggio acceso viene accorciato in automatico, così le note non si impastano. Per un arpeggio fatto a mano, disegna le note in fila nel piano roll e copia lo schema.
 
 ## linea-di-basso | Linea di basso
 parole: basso, linea di basso, bassline, fondamentale, note basse, basso e cassa, basso che si muove, walking bass, pedale, il basso non si sente, il basso è confuso, che note suona il basso

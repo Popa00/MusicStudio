@@ -1,7 +1,8 @@
+import type { ArpSettings } from '../../music/arpeggio'
 import type { DrumVoiceId } from '../../music/drumPattern'
 import { addPercussionTrack, updatePercussion } from '../../project/ops/percussion'
 import { findPreset } from '../../project/synthPresets'
-import { addTrack, removeTrack, renameTrack, updateMixer, updateSynth } from '../../project/ops/tracks'
+import { addTrack, removeTrack, renameTrack, updateArp, updateMixer, updateSynth } from '../../project/ops/tracks'
 import type { MixerSettings, PercussionSound, SynthSettings, TrackKind } from '../../project/types'
 import { useProjectStore } from '../projectStore'
 import { useUiStore } from '../uiStore'
@@ -38,6 +39,12 @@ export function setMixer(trackId: string, changes: Partial<MixerSettings>): void
 export function setSynth(trackId: string, changes: Partial<SynthSettings>): void {
   const key = `synth:${trackId}:${Object.keys(changes).join(',')}`
   store().commit(updateSynth(store().project, trackId, changes), key)
+}
+
+export function setArp(trackId: string, changes: Partial<ArpSettings>): void {
+  // Solo il cursore "staccato/legato" unisce le modifiche rapide; gli altri pulsanti sono un passo ciascuno.
+  const key = 'gate' in changes ? `arp:${trackId}:gate` : undefined
+  store().commit(updateArp(store().project, trackId, changes), key)
 }
 
 export function applyPreset(trackId: string, presetName: string): void {

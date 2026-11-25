@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { SynthSettings } from '../../project/types'
-import { toFilterOptions, toVoiceOptions } from './synthOptions'
+import { ARP_MAX_ATTACK, ARP_MAX_RELEASE, toFilterOptions, toVoiceOptions } from './synthOptions'
 
 const settings: SynthSettings = {
   waveform: 'sawtooth',
@@ -29,6 +29,25 @@ describe('toVoiceOptions', () => {
     for (const waveform of ['sine', 'triangle', 'sawtooth', 'square'] as const) {
       expect(toVoiceOptions({ ...settings, waveform }).oscillator).toEqual({ type: waveform })
     }
+  })
+})
+
+describe('toVoiceOptions con l\'arpeggio', () => {
+  it('accorcia un attacco lento, così le note brevi dell\'arpeggio si sentono', () => {
+    const pad = { ...settings, attack: 0.8 }
+    expect(toVoiceOptions(pad, true).envelope).toMatchObject({ attack: ARP_MAX_ATTACK, decay: 0.3, sustain: 0.6 })
+    expect(toVoiceOptions(pad, false).envelope).toMatchObject({ attack: 0.8 })
+  })
+
+  it('accorcia un rilascio lungo, così le code non si accavallano oltre il limite di voci', () => {
+    const pad = { ...settings, release: 2.5 }
+    expect(toVoiceOptions(pad, true).envelope).toMatchObject({ release: ARP_MAX_RELEASE })
+    expect(toVoiceOptions(pad, false).envelope).toMatchObject({ release: 2.5 })
+    expect(toVoiceOptions({ ...settings, release: 0.2 }, true).envelope).toMatchObject({ release: 0.2 })
+  })
+
+  it('lascia com\'è un attacco già corto', () => {
+    expect(toVoiceOptions({ ...settings, attack: 0.005 }, true).envelope).toMatchObject({ attack: 0.005 })
   })
 })
 
