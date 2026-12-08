@@ -51,12 +51,29 @@ export const distortionSchema = z.object({
   wet,
 })
 
+/**
+ * Compressore: quando il suono supera la soglia lo abbassa (di quanto lo dice il rapporto), così
+ * forte e piano si avvicinano. Il guadagno d'uscita ("makeup") recupera il volume perso.
+ */
+export const compressorSchema = z.object({
+  id,
+  type: z.literal('compressor'),
+  enabled: z.boolean(),
+  threshold: z.number().min(-60).max(0),
+  ratio: z.number().min(1).max(20),
+  attack: z.number().min(0.001).max(1),
+  release: z.number().min(0.01).max(1),
+  knee: z.number().min(0).max(40),
+  makeup: z.number().min(0).max(24),
+})
+
 export const effectSchema = z.discriminatedUnion('type', [
   reverbSchema,
   delaySchema,
   filterSchema,
   eqSchema,
   distortionSchema,
+  compressorSchema,
 ])
 
 export type EffectSettings = z.infer<typeof effectSchema>

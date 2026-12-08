@@ -7,6 +7,7 @@ import type { GenreRhythm } from '../../../src/project/rhythms/build'
 import { SYNTH_PRESETS } from '../../../src/project/synthPresets'
 import { TEMPLATES } from '../../../src/project/templates'
 import { TemplateBuilder } from '../../../src/project/templates/build'
+import { DYNAMICS_SCENARIOS } from './dynamicsScenarios'
 import { PERCUSSION_SCENARIOS } from './percussionScenarios'
 import type { EffectSettings, Project } from '../../../src/project/types'
 
@@ -131,6 +132,7 @@ export const SCENARIOS: Scenario[] = [
       expect: { mix: true }, build: () => chordWithArp(preset, arp),
     })),
   ),
+  ...DYNAMICS_SCENARIOS,
   ...[1, 3, 8].map((decay) => ({
     name: `effetto-riverbero-${decay}s`, category: 'effetti' as const, description: `Battimani con riverbero di ${decay} s`,
     expect: { singleHit: true }, build: () => drumHit('clap', [withEffect('reverb', { decay, wet: 0.5 })]),

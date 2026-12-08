@@ -27,7 +27,10 @@ export function bindSeek(graph: AudioGraph): () => void {
     if (state.seekRequest === prev.seekRequest || !state.isPlaying) return
     const step = playbackStartStep()
     // Le note lunghe (accordi, pad) del punto lasciato non devono continuare nel punto nuovo.
-    for (const track of useProjectStore.getState().project.tracks) graph.track(track.id)?.instrument.releaseAll()
+    for (const track of useProjectStore.getState().project.tracks) {
+      graph.track(track.id)?.instrument.releaseAll()
+      graph.track(track.id)?.pump.reset()
+    }
     seekTransport(step)
     state.setCurrentStep(step)
   })

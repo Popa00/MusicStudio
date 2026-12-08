@@ -39,12 +39,26 @@ function validClips(clips: Clip[], patternById: Map<string, Pattern>): Clip[] {
   return clips.filter((c) => accepted.has(c))
 }
 
+/** Una pompa comandata da una traccia che non c'è (o da sé stessa) torna su "tutte le casse". */
+function withValidPump<T extends Track>(track: T, ids: Set<string>): T {
+  if (track.kind === 'drums' && track.pump) {
+    // La batteria non pompa: il dato non serve.
+    const { pump: _unused, ...rest } = track
+    return rest as T
+  }
+  const source = track.pump?.source
+  if (!track.pump || source === null || source === undefined) return track
+  return source !== track.id && ids.has(source) ? track : { ...track, pump: { ...track.pump, source: null } }
+}
+
 /**
  * Rende coerente un progetto già validato dallo schema: toglie riferimenti a tracce o pattern
- * inesistenti, id duplicati, blocchi sovrapposti o fuori dal brano, e riallinea le griglie.
+ * inesistenti (anche come sorgente della pompa), id duplicati, blocchi sovrapposti o fuori dal brano, e riallinea le griglie.
  */
 export function normalizeProject(project: Project): Project {
-  const tracks = uniqueById(project.tracks).map((t) => ({ ...t, effects: uniqueById(t.effects) }))
+  const unique = uniqueById(project.tracks)
+  const ids = new Set(unique.map((t) => t.id))
+  const tracks = unique.map((t) => withValidPump({ ...t, effects: uniqueById(t.effects) }, ids))
   const trackById = new Map(tracks.map((t) => [t.id, t]))
 
   const patterns = uniqueById(project.patterns)

@@ -86,3 +86,9 @@ export const SEMITONES: ValueUnit = {
     return n === null ? null : Math.round(n)
   },
 }
+
+/** Rapporto del compressore: "4:1" vuol dire che 4 dB sopra la soglia ne diventano 1. */
+export const RATIO: ValueUnit = {
+  format: (v) => `${v < 10 ? v.toFixed(1) : Math.round(v)}:1`,
+  parse: (text) => readNumber(text),
+}

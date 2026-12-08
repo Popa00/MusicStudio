@@ -1,5 +1,7 @@
 import type { ArpSettings } from '../../music/arpeggio'
 import type { DrumVoiceId } from '../../music/drumPattern'
+import type { PumpSettings } from '../../music/pump'
+import { updatePump } from '../../project/ops/pump'
 import { addPercussionTrack, updatePercussion } from '../../project/ops/percussion'
 import { findPreset } from '../../project/synthPresets'
 import { addTrack, removeTrack, renameTrack, updateArp, updateMixer, updateSynth } from '../../project/ops/tracks'
@@ -45,6 +47,13 @@ export function setArp(trackId: string, changes: Partial<ArpSettings>): void {
   // Solo il cursore "staccato/legato" unisce le modifiche rapide; gli altri pulsanti sono un passo ciascuno.
   const key = 'gate' in changes ? `arp:${trackId}:gate` : undefined
   store().commit(updateArp(store().project, trackId, changes), key)
+}
+
+export function setPump(trackId: string, changes: Partial<PumpSettings>): void {
+  // I cursori (profondità, attacco, rilascio) uniscono le modifiche rapide in un solo passo di annulla.
+  const sliders = ['depth', 'attack', 'release'].filter((k) => k in changes)
+  const key = sliders.length > 0 && Object.keys(changes).length === 1 ? `pump:${trackId}:${sliders[0]}` : undefined
+  store().commit(updatePump(store().project, trackId, changes), key)
 }
 
 export function applyPreset(trackId: string, presetName: string): void {

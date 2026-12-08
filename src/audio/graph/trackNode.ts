@@ -5,9 +5,11 @@ import type { EffectNode } from '../effects/types'
 import { createInstrument } from '../instruments/create'
 import type { Instrument } from '../instruments/types'
 import { createBalance, type Balance } from './balance'
+import { createPump, type Pump } from './pump'
 
 /**
- * Una traccia nel motore: strumento → effetti → bilanciamento (pan) → canale (volume, muto, solo).
+ * Una traccia nel motore: strumento → effetti → pompa (sidechain) → bilanciamento (pan) → canale
+ * (volume, muto, solo).
  * Tutto in stereo: il canale di Tone di default riduceva a mono e il riverbero perdeva l'ampiezza.
  * Il pan è il nostro (vedi balance.ts): quello di Tone con ingresso stereo cambiava i volumi.
  */
@@ -15,6 +17,7 @@ export interface TrackNode {
   track: Track
   instrument: Instrument
   effects: EffectNode[]
+  pump: Pump
   balance: Balance
   channel: Tone.Channel
   meter: Tone.Meter
@@ -34,7 +37,7 @@ function buildChain(node: TrackNode): void {
     previous.connect(effect.input)
     previous = effect.output
   }
-  previous.connect(node.balance.input)
+  previous.connect(node.pump.node)
 }
 
 function applyMixer(node: Pick<TrackNode, 'channel' | 'balance'>, track: Track): void {
@@ -51,7 +54,9 @@ export function createTrackNode(track: Track, destination: Tone.InputNode): Trac
   balance.output.connect(channel)
   const meter = new Tone.Meter({ smoothing: 0.8 })
   channel.connect(meter)
-  const node: TrackNode = { track, instrument: createInstrument(track), effects: [], balance, channel, meter }
+  const pump = createPump()
+  pump.node.connect(balance.input)
+  const node: TrackNode = { track, instrument: createInstrument(track), effects: [], pump, balance, channel, meter }
   applyMixer(node, track)
   buildChain(node)
   return node
@@ -63,6 +68,7 @@ export function updateTrackNode(node: TrackNode, track: Track): void {
   node.track = track
   node.instrument.update(track)
   if (track.mixer !== previous.mixer) applyMixer(node, track)
+  if (previous.pump?.on && !track.pump?.on) node.pump.reset()
   if (track.effects === previous.effects) return
   if (chainShape(track) !== chainShape(previous)) {
     buildChain(node)
@@ -75,6 +81,7 @@ export function updateTrackNode(node: TrackNode, track: Track): void {
 export function disposeTrackNode(node: TrackNode): void {
   node.instrument.dispose()
   for (const effect of node.effects) effect.dispose()
+  node.pump.dispose()
   node.balance.dispose()
   node.channel.dispose()
   node.meter.dispose()

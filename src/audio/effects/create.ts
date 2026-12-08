@@ -1,4 +1,5 @@
 import type { EffectSettings } from '../../project/types'
+import { createCompressor } from './compressor'
 import { createDelay } from './delay'
 import { createDistortion } from './distortion'
 import { createEq } from './eq'
@@ -18,5 +19,7 @@ export function createEffect(settings: EffectSettings): EffectNode {
       return createEq(settings)
     case 'distortion':
       return createDistortion(settings)
+    case 'compressor':
+      return createCompressor(settings)
   }
 }

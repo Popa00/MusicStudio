@@ -4,6 +4,7 @@ import { DEFAULT_ARP, type ArpSettings } from '../../music/arpeggio'
 import { arpSchema, synthSettingsSchema } from '../schema/track'
 import type { MixerSettings, Project, SynthSettings, TrackKind } from '../types'
 import { clampNumber, mapTrack, nextName } from './helpers'
+import { forgetPumpSource } from './pump'
 
 const DEFAULT_NAMES: Record<TrackKind, string> = { drums: 'Batteria', synth: 'Strumento', percussion: 'Percussione' }
 
@@ -21,14 +22,17 @@ export function addTrack(project: Project, kind: TrackKind): { project: Project;
   }
 }
 
-/** Elimina la traccia con i suoi pattern e i suoi blocchi. */
+/** Elimina la traccia con i suoi pattern e i suoi blocchi (e le pompe che comandava tornano su "tutte le casse"). */
 export function removeTrack(project: Project, trackId: string): Project {
-  return {
-    ...project,
-    tracks: project.tracks.filter((t) => t.id !== trackId),
-    patterns: project.patterns.filter((p) => p.trackId !== trackId),
-    clips: project.clips.filter((c) => c.trackId !== trackId),
-  }
+  return forgetPumpSource(
+    {
+      ...project,
+      tracks: project.tracks.filter((t) => t.id !== trackId),
+      patterns: project.patterns.filter((p) => p.trackId !== trackId),
+      clips: project.clips.filter((c) => c.trackId !== trackId),
+    },
+    trackId,
+  )
 }
 
 export function renameTrack(project: Project, trackId: string, name: string): Project {

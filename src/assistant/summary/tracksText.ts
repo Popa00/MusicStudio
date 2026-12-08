@@ -32,7 +32,14 @@ function arpLabel(track: SynthTrack): string {
 const ARP_TEXT: Record<ArpMode, string> = { up: 'su', down: 'giù', upDown: 'su e giù', random: 'a caso' }
 const RATE_TEXT: Record<ArpRate, string> = { 1: 'sedicesimi', 2: 'ottavi', 4: 'quarti' }
 
-function mixerLabel(track: Track): string {
+/** Chi comanda la pompa, per il riassunto: "colpo di cassa" o "nota di «Basso»". */
+function pumpSourceName(source: string | null, project: Project): string {
+  const track = source === null ? undefined : project.tracks.find((t) => t.id === source)
+  if (!track) return 'colpo di cassa'
+  return track.kind === 'drums' ? `cassa di «${safeName(track.name)}»` : `nota di «${safeName(track.name)}»`
+}
+
+function mixerLabel(track: Track, project: Project): string {
   const { volumeDb, pan, mute, solo, swing } = track.mixer
   const parts: string[] = []
   if (mute) parts.push('SILENZIATA (muto)')
@@ -40,6 +47,7 @@ function mixerLabel(track: Track): string {
   if (volumeDb !== 0) parts.push(`volume ${volumeDb > 0 ? '+' : ''}${Math.round(volumeDb)} dB`)
   if (Math.abs(pan) >= 0.05) parts.push(`spostata a ${pan < 0 ? 'sinistra' : 'destra'}`)
   if (swing < 1) parts.push(swing === 0 ? 'senza swing (resta dritta)' : `segue lo swing al ${Math.round(swing * 100)}%`)
+  if (track.pump?.on) parts.push(`POMPA (sidechain) accesa: -${track.pump.depth} dB a ogni ${pumpSourceName(track.pump.source, project)}, rilascio ${Math.round(track.pump.release * 1000)} ms`)
   const effects = track.effects.filter((e) => e.enabled).map((e) => EFFECT_INFO[e.type].name)
   parts.push(effects.length > 0 ? `effetti: ${effects.join(', ')}` : 'nessun effetto')
   return parts.join(', ')
@@ -81,7 +89,7 @@ export function describeTracks(project: Project, focus: Focus): string[] {
     const patterns = patternsOfTrack(project, track.id).filter((p) => used.has(p.id) || p.id === focus.patternId)
     return [
       `${i + 1}. «${safeName(track.name)}»${selected}: ${instrumentLabel(track)}`,
-      `  ${mixerLabel(track)}; ${placementLabel(track, project)}`,
+      `  ${mixerLabel(track, project)}; ${placementLabel(track, project)}`,
       ...patterns.flatMap((p) => describePattern(p, track, project, focus)),
     ]
   })

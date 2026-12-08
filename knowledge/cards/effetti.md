@@ -90,20 +90,20 @@ Nell'app la Distorsione ha due manopole: "Intensità" (quanto viene sporcato il 
 ### Errori comuni con la distorsione
 Errori comuni: Intensità e Quantità alte insieme su un suono già forte, che così gracchia e stanca le orecchie; distorcere troppo i bassi molto profondi, che diventano un rumore confuso (un po' di distorsione leggera sul sub invece aiuta a farlo sentire); non abbassare il volume della traccia dopo averla distorta, perché la distorsione fa sembrare il suono più forte. Se tutto è distorto e forte, il limiter del volume generale lavora di continuo e il brano perde energia.
 
-## compressione | Compressione e sidechain (non disponibili nell'app)
-parole: compressore, compressione, dinamica, pompare, sidechain, uniformare il volume, punch, effetto pompa, il volume va su e giù, suono schiacciato, limiter
+## compressione | Compressione e sidechain ("Pompa")
+parole: compressore, compressione, dinamica, pompare, sidechain, uniformare il volume, punch, effetto pompa, il volume va su e giù, suono schiacciato, limiter, soglia, rapporto, ratio, threshold, makeup, gain reduction, ducking
 fonti: Dynamic range compression (Wikipedia) <https://en.wikipedia.org/wiki/Dynamic_range_compression>; Mixing and Mastering/Sidechaining (Wikibooks) <https://en.wikibooks.org/wiki/Mixing_and_Mastering/Sidechaining>; Loudness war (Wikipedia) <https://en.wikipedia.org/wiki/Loudness_war>
 
-L'app non ha un compressore né il sidechain per le tracce: questa scheda spiega cosa sono, ma non sono funzioni disponibili. Un compressore riduce la differenza tra le parti forti e quelle deboli di un suono: rende il volume più uniforme e "compatto". Quando il suono supera una soglia, il compressore lo abbassa; poi si può rialzare il volume di tutto.
+Un compressore riduce la differenza tra le parti forti e quelle deboli di un suono: rende il volume più uniforme e "compatto". Quando il suono supera una soglia, il compressore lo abbassa; poi con il guadagno finale (makeup) si rialza il volume di tutto.
 
 ### Come funziona un compressore
-Un compressore ha alcuni parametri: la soglia (da dove inizia ad agire), il rapporto (quanto abbassa: con 4:1, 4 dB sopra la soglia diventano 1 dB), l'attacco e il rilascio (quanto in fretta interviene e smette) e il guadagno finale. Un limiter è un compressore molto rapido con un rapporto altissimo: non lascia superare un certo livello. Troppa compressione toglie la differenza tra piano e forte e alla lunga stanca l'ascolto.
+I parametri: la soglia (threshold, da dove inizia ad agire), il rapporto (ratio: con 4:1, 4 dB sopra la soglia diventano 1 dB), l'attacco e il rilascio (quanto in fretta interviene e smette), il knee (quanto è graduale il passaggio intorno alla soglia) e il guadagno finale. Un attacco di 20-30 ms lascia passare l'inizio del colpo e dà "botta"; un attacco cortissimo lo schiaccia. Un limiter è un compressore rapidissimo con un rapporto altissimo. Troppa compressione toglie la differenza tra piano e forte e alla lunga stanca l'ascolto.
 
 ### Il sidechain e l'effetto che pompa
-Il sidechain è una compressione comandata da un'altra traccia, di solito la cassa: ogni volta che suona la cassa, il basso o il pad si abbassano un attimo e poi risalgono. Così la cassa ha più spazio e nasce l'effetto "che pompa" tipico della musica dance. Nell'app il sidechain non c'è. Un'imitazione grossolana è disegnare le note del pad più corte, in modo che tacciano sui colpi di cassa: crea pause nette, non abbassamenti morbidi.
+Il sidechain è una compressione comandata da un'altra traccia, di solito la cassa: ogni volta che suona la cassa, il basso o il pad si abbassano un attimo e poi risalgono. Così la cassa ha più spazio e nasce l'effetto "che pompa" tipico della musica dance. Errori comuni: pompare troppo tutto (il mix si svuota), un rilascio così lungo che il volume non torna pieno prima della cassa dopo, applicarlo alla batteria stessa.
 
-### Cosa c'è nell'app al posto del compressore
-Nell'app l'unico controllo automatico del volume è sul volume generale (Master): un limiter abbassa i picchi e, dopo, una protezione finale taglia di netto quelli che restano. Se tutto è molto forte, quel taglio distorce. Per un volume più uniforme nell'app si usano gli strumenti che ci sono: i volumi del Mixer e l'intensità di ogni nota e di ogni colpo (più forte o più piano).
+### Nell'app
+Il "Compressore" si aggiunge dalla lista "Aggiungi effetto" di una traccia: ha soglia, rapporto, attacco, rilascio, knee e guadagno, alcuni preset ("Compatta", "Colla", "Botta", "Basso lento", "Schiaccia") e la barra "Riduzione", che mostra quanti dB sta togliendo mentre suona (tra -2 e -6 dB è un uso normale). Il sidechain è "Pompa (sidechain)", in cima agli effetti di ogni traccia che non sia batteria: si sceglie chi la comanda (tutte le casse del brano o una traccia), profondità in dB, attacco e rilascio, con valori pronti (House, Big room, Trap, Lo-fi, Spazio alla cassa). Segue i colpi di cassa scritti nei pattern, quindi l'export suona uguale. Sul volume generale (Master) c'è già un limiter.
 
 ## ordine-effetti | Ordine degli effetti
 parole: ordine effetti, catena, prima o dopo, riverbero e distorsione, cambia il suono, spostare effetto, quale effetto prima, sequenza degli effetti, suona sporco

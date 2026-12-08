@@ -51,7 +51,7 @@ describe('playbackStartStep', () => {
 describe('bindSeek', () => {
   function setup() {
     const releaseAll = vi.fn()
-    const graph = { track: vi.fn(() => ({ instrument: { releaseAll } })) } as unknown as AudioGraph
+    const graph = { track: vi.fn(() => ({ instrument: { releaseAll }, pump: { reset: vi.fn() } })) } as unknown as AudioGraph
     const unbind = bindSeek(graph)
     return { releaseAll, graph, unbind }
   }

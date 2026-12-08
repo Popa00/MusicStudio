@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { ARP_MODES, type ArpSettings } from '../../music/arpeggio'
 import { DRUM_VOICES } from '../../music/drumPattern'
+import type { PumpSettings } from '../../music/pump'
 import { LIMITS } from '../limits'
 import { effectSchema } from './effects'
 
@@ -36,11 +37,22 @@ export const mixerSchema = z.object({
   swing: z.number().min(0).max(1).default(1),
 })
 
+/** "Pompa" (sidechain): il volume si abbassa a ogni cassa e risale (vedi src/music/pump.ts). */
+export const pumpSchema = z.object({
+  on: z.boolean(),
+  source: id.nullable(),
+  depth: z.number().min(0).max(30),
+  attack: z.number().min(0.001).max(0.05),
+  release: z.number().min(0.02).max(1),
+}) satisfies z.ZodType<PumpSettings>
+
 const trackBase = {
   id,
   name: z.string().max(LIMITS.nameLength),
   mixer: mixerSchema,
   effects: z.array(effectSchema).max(LIMITS.effectsPerTrack),
+  // Facoltativo: i progetti salvati prima non ce l'hanno.
+  pump: pumpSchema.optional(),
 }
 
 export const drumTrackSchema = z.object({ ...trackBase, kind: z.literal('drums') })

@@ -38,3 +38,20 @@ export function trackLevelDb(trackId: string): number {
 export function masterLevelDb(): number {
   return meterDb(liveGraph()?.master.meter)
 }
+
+/** Di quanti dB sta abbassando ora un compressore della traccia (0 se non suona o non esiste). */
+export function compressorReductionDb(trackId: string, effectId: string): number {
+  const node = liveGraph()?.track(trackId)
+  if (!node) return 0
+  const index = node.track.effects.filter((e) => e.enabled).findIndex((e) => e.id === effectId)
+  const reduction = node.effects[index]?.reductionDb?.() ?? 0
+  return Number.isFinite(reduction) ? Math.min(0, reduction) : 0
+}
+
+/** Di quanti dB la "pompa" della traccia sta abbassando il volume adesso (0 = volume pieno). */
+export function pumpReductionDb(trackId: string): number {
+  // Il valore di adesso: `.value` direbbe quello di tra 0,1 s (l'anticipo di programmazione).
+  const gain = liveGraph()?.track(trackId)?.pump.node.gain.getValueAtTime(Tone.immediate()) ?? 1
+  const db = 20 * Math.log10(gain)
+  return Number.isFinite(db) ? Math.min(0, db) : 0
+}

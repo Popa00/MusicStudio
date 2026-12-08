@@ -1,5 +1,6 @@
 import { newId } from './ids'
 import type { EffectSettings, EffectType } from './types'
+import { COMPRESSOR_PRESETS } from './compressorPresets'
 
 /** Impostazioni iniziali di ogni effetto: già "musicali", da ritoccare a orecchio. */
 export function createEffectSettings(type: EffectType): EffectSettings {
@@ -15,6 +16,8 @@ export function createEffectSettings(type: EffectType): EffectSettings {
       return { ...base, type, low: 0, mid: 0, high: 0 }
     case 'distortion':
       return { ...base, type, amount: 0.3, wet: 0.5 }
+    case 'compressor':
+      return { ...base, type, ...COMPRESSOR_PRESETS[0].settings }
   }
 }
 
@@ -24,6 +27,7 @@ export const EFFECT_INFO: Record<EffectType, { name: string; description: string
   filter: { name: 'Filtro', description: 'Toglie gli acuti (suono più scuro) o i bassi (suono più sottile).' },
   eq: { name: 'Equalizzatore', description: 'Alza o abbassa bassi, medi e acuti, come i toni di uno stereo.' },
   distortion: { name: 'Distorsione', description: 'Sporca il suono rendendolo ruvido e aggressivo, come una chitarra rock.' },
+  compressor: { name: 'Compressore', description: 'Abbassa in automatico le parti più forti: il volume diventa più regolare e il suono più compatto e presente.' },
 }
 
-export const EFFECT_TYPES: EffectType[] = ['reverb', 'delay', 'filter', 'eq', 'distortion']
+export const EFFECT_TYPES: EffectType[] = ['reverb', 'delay', 'filter', 'eq', 'distortion', 'compressor']

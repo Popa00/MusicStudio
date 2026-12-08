@@ -21,6 +21,8 @@ export const GLOSSARY: [string, string][] = [
   ['Scala / Tonalità', 'L\'insieme di note che "stanno bene insieme". Maggiore suona allegra, minore malinconica.'],
   ['Accordo / Giro', 'Accordo: più note suonate insieme. Giro di accordi: una sequenza di accordi che si ripete (spesso 4, uno per battuta). I numeri romani (I, IV, V, vi…) dicono su quale nota della scala è costruito l’accordo: maiuscolo = maggiore (allegro), minuscolo = minore (triste).'],
   ['Arpeggio', 'Le note di un accordo suonate una dopo l’altra invece che insieme: da un accordo fermo esce un motivo che scorre. Lo trovi sotto il suono di ogni strumento: accendilo e gli accordi del piano roll si sentono nota per nota (le note salvate non cambiano).'],
+  ['Compressore', 'Effetto che abbassa in automatico le parti più forti di una traccia: il volume diventa più regolare e il suono più compatto. Soglia = da dove interviene, Rapporto = quanto abbassa (4:1 = 4 dB sopra la soglia ne diventano 1), Guadagno = rialza il volume dopo. La barra “Riduzione” mostra quanti dB sta togliendo.'],
+  ['Pompa (sidechain)', 'A ogni colpo di cassa il volume di una traccia (basso, pad, accordi) scende e risale: il suono “respira” a tempo, come nella house. La trovi in cima agli effetti della traccia. Profondità = quanto scende, Rilascio = quanto ci mette a risalire.'],
   ['Preset', 'Un suono già pronto dello strumento, da usare così o da ritoccare.'],
   ['Attacco / Rilascio', 'Quanto velocemente una nota entra e quanto continua a suonare dopo averla lasciata.'],
   ['Percussione', 'Una traccia con un solo suono di batteria, suonato come uno strumento: il Do centrale è il suono originale, le note più alte lo rendono più acuto. Ha effetti, volume e pan tutti suoi.'],

@@ -15,6 +15,8 @@ Non serve un account, non serve internet (dopo l'installazione) e nessun dato la
 - **Accordi con un clic**: sopra il piano roll ci sono i 7 accordi della scala del brano. Ne scegli uno, lo senti, e cliccando nella griglia lo metti intero ("Più colore" aggiunge la settima).
 - **Giri di accordi pronti**: 10 giri famosi con un nome che dice l'emozione (*Pop luminoso*, *Malinconico*, *Drammatico*…). Un clic li scrive nel pattern, un accordo per battuta, con le note già sistemate perché passino morbide da un accordo all'altro.
 - **Arpeggio**: sotto il suono di ogni strumento. Acceso, suona le note degli accordi una alla volta (su, giù, su e giù o a caso; veloce, media o lenta; su 1-3 ottave). Le note nel piano roll restano accordi: spegnendolo torni all'accordo, e l'export WAV suona come senti.
+- **Compressore**: effetto con soglia, rapporto, attacco, rilascio, knee e guadagno, alcuni preset e una barra che mostra quanti dB sta togliendo mentre suona.
+- **Pompa (sidechain)**: a ogni colpo di cassa il volume di una traccia scende e risale (effetto "che respira" della house). Si sceglie chi la comanda, profondità, attacco e rilascio, con valori pronti per genere. Segue i colpi scritti nei pattern, quindi l'export suona uguale.
 - **Intensità** di ogni nota e di ogni colpo, per un suono meno meccanico.
 - **Swing**: un cursore accanto alla velocità fa "dondolare" il ritmo (i colpi in mezzo arrivano un po' più tardi, lungo-corto), su ottavi o sedicesimi. I ritmi pronti di hip-hop, lo-fi e house propongono lo swing tipico del genere, e nel mixer ogni traccia può seguirlo di più o di meno.
 - **Tracce percussione**: un singolo suono di batteria suonato come uno strumento, con effetti e volume tutti suoi.

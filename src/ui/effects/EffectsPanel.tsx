@@ -3,6 +3,7 @@ import { LIMITS } from '../../project/limits'
 import type { EffectType, Track } from '../../project/types'
 import { insertEffect } from '../../state/actions/effectActions'
 import { EffectCard } from './EffectCard'
+import { PumpPanel } from './PumpPanel'
 import './effects.css'
 
 /** Catena di effetti della traccia: il suono passa da un effetto al successivo, dall'alto in basso. */
@@ -11,6 +12,7 @@ export function EffectsPanel({ track }: { track: Track }) {
 
   return (
     <div className="effects-panel">
+      {track.kind !== 'drums' && <PumpPanel track={track} />}
       <div className="effects-panel__add">
         <label>
           Aggiungi effetto{' '}

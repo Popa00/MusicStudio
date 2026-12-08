@@ -38,10 +38,10 @@ function featureList(): string {
 - Ritmi pronti per genere: ${genres} (versione Base e Ricca).
 - Piano roll: si disegnano note di lunghezza a scelta, si selezionano, copiano e incollano; si sceglie la scala del brano e "Blocca sulla scala" tiene le note dentro la scala. Sopra il piano roll degli strumenti c'è il riquadro "Accordi" con due viste: "Un accordo alla volta" (i 7 accordi della scala: se ne sceglie uno e lo si mette con un clic nella griglia; "Più colore" aggiunge la settima; durata 1 battuta, ½ battuta o 1 battito) e "Giri pronti" (${progressions}: un clic scrive il giro nel pattern, un accordo per battuta). Ogni nota e ogni colpo ha un'intensità (più forte o più piano).
 - Pattern: brevi pezzi (da 1 a 8 battute) che si mettono come blocchi sulla linea del tempo per costruire il brano (fino a 128 battute); si possono copiare e variare.
-- Effetti per traccia: ${effects}.
+- Effetti per traccia: ${effects}. Il Compressore ha soglia, rapporto, attacco, rilascio, knee e guadagno (makeup), preset (Compatta, Colla, Botta, Basso lento, Schiaccia) e la barra "Riduzione" che mostra quanti dB toglie. In cima agli effetti di ogni traccia che non sia batteria c'è "Pompa (sidechain)": a ogni colpo di cassa il volume scende e risale; si sceglie chi la comanda (tutte le casse o una traccia), profondità in dB, attacco e rilascio, con valori pronti (House, Big room, Trap, Lo-fi, Spazio alla cassa).
 - Mixer: volume, posizione destra/sinistra, muto, assolo e "Swing" di ogni traccia (quanto segue lo swing del brano: 100% del tutto, 0% resta dritta). Velocità (BPM), swing (cursore accanto alla velocità: 0% dritto, più alto = i colpi in mezzo arrivano più tardi; su 1/8 o 1/16; i ritmi pronti di hip-hop, lo-fi e house propongono uno swing tipico) e metronomo. Ascolto da un punto qualsiasi del brano; "Ripeti parte" ascolta in loop solo alcune battute del brano.
 - Si salva su file e si esporta in WAV.
-L'APP NON HA (ancora): registrazione dal microfono, importazione di suoni propri, voce, automazioni (cambi di volume o effetti nel tempo), sidechain, tastiera MIDI, esportazione MP3.`
+L'APP NON HA (ancora): registrazione dal microfono, importazione di suoni propri, voce, automazioni (cambi di volume o effetti nel tempo), tastiera MIDI, esportazione MP3.`
 }
 
 /**

@@ -1,5 +1,6 @@
 import * as Tone from 'tone'
 import { sustainedNotesAt } from '../music/chase'
+import { pumpedBy } from '../music/pump'
 import { eventsAtStep, type PlayTarget, type TriggerEvent } from '../music/schedule'
 import { swingDelaySteps } from '../music/swing'
 import { absoluteStepAtTicks, stepSeconds, stepsPerBar } from '../music/timing'
@@ -44,6 +45,10 @@ export function scheduleSequencer(graph: AudioGraph, source: SequencerSource, me
       event,
       at: time + swingDelay * follow(event.trackId),
     }))
+    // La "pompa" scatta con i colpi di cassa di questo step (non con le note recuperate qui sotto).
+    for (const { event, at } of timed) {
+      for (const { trackId, pump } of pumpedBy(project, event)) safely(() => graph.track(trackId)?.pump.trigger(at, pump))
+    }
     if (resumed) {
       resumed = false
       // Le note già iniziate prima ripartono subito, senza swing.

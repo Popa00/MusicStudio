@@ -2,6 +2,7 @@ import { EFFECT_INFO } from '../../project/effectDefaults'
 import type { EffectSettings } from '../../project/types'
 import { deleteEffect, setEffect, shiftEffect } from '../../state/actions/effectActions'
 import { noFocus } from '../keepFocusOnMouseDown'
+import { CompressorControls } from './CompressorControls'
 import { EffectControls } from './EffectControls'
 
 interface Props {
@@ -34,7 +35,11 @@ export function EffectCard({ trackId, effect, isFirst, isLast }: Props) {
         </span>
       </header>
       <p className="hint">{info.description}</p>
-      <EffectControls effect={effect} onChange={(changes) => setEffect(trackId, effect.id, changes)} />
+      {effect.type === 'compressor' ? (
+        <CompressorControls trackId={trackId} effect={effect} onChange={(changes) => setEffect(trackId, effect.id, changes)} />
+      ) : (
+        <EffectControls effect={effect} onChange={(changes) => setEffect(trackId, effect.id, changes)} />
+      )}
     </div>
   )
 }
